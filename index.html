@@ -27,7 +27,6 @@ a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 .container{width:min(1160px,92%);margin:auto}
 
-/* الهيدر والشعار */
 header{
 position:sticky;
 top:0;
@@ -39,7 +38,7 @@ backdrop-filter:blur(12px);
 .header-main{
 display:flex;
 align-items:center;
-justify-content:space-between;
+justify-content:flex-start;
 gap:18px;
 padding:16px 0;
 }
@@ -57,8 +56,6 @@ font-size:34px;
 .brand-subtitle{color:var(--light);font-size:13px;font-weight:800}
 .brand-address{color:var(--muted);font-size:12px;margin-top:3px}
 .brand-description{color:#d1d9d2;font-size:11px;margin-top:2px}
-.header-contact{flex-shrink:0}
-.header-contact .btn{white-space:nowrap}
 .nav{border-top:1px solid var(--line);padding:10px 0}
 .nav-links{
 display:flex;align-items:center;justify-content:center;
@@ -67,7 +64,6 @@ gap:25px;flex-wrap:wrap;font-size:13px;font-weight:700;
 .nav-links a{color:#e0e8e1;transition:.2s}
 .nav-links a:hover{color:var(--light)}
 
-/* الأزرار */
 .btn{
 display:inline-block;background:var(--green);color:white;
 padding:10px 17px;border:0;border-radius:9px;
@@ -76,12 +72,10 @@ font-weight:800;cursor:pointer;transition:.2s;
 .btn:hover{background:#2db653;transform:translateY(-2px)}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
 
-/* إظهار صفحة واحدة فقط */
 main>section{display:none!important;padding:55px 0}
 main>section.active-page{display:block!important}
 main>section.hero{padding:0}
 
-/* الرئيسية */
 .hero{
 background:
 linear-gradient(90deg,#06130bea,#06130b99),
@@ -97,7 +91,6 @@ display:flex;flex-direction:column;justify-content:center;
 .hero p,.muted{color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 
-/* العناوين والأقسام */
 .heading{text-align:center;margin-bottom:28px}
 .heading h2{font-size:27px;margin:5px}
 .heading p{font-size:13px;color:var(--muted)}
@@ -112,7 +105,6 @@ border-radius:15px;overflow:hidden;transition:.2s;
 .tile h3{font-size:17px;margin:5px}
 .tile p{font-size:12px;color:var(--muted)}
 
-/* المنتجات */
 .products-section,.gallery-section{background:#0a160e}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .search{
@@ -147,7 +139,6 @@ color:white;padding:8px 15px;border-radius:9px;cursor:pointer;
 .breadcrumb{font-size:12px;color:var(--muted)}
 .empty{display:none;text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
 
-/* تفاصيل المنتج */
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
 .detail-photo{
 height:340px;border-radius:15px;overflow:hidden;
@@ -164,7 +155,6 @@ border-radius:15px;padding:22px;
 .detail-price{font-size:22px;color:var(--light);font-weight:900;margin:18px 0}
 .detail-info .btn{margin-top:12px}
 
-/* الخدمات */
 .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .service-card{
 background:var(--surface);padding:22px;
@@ -173,7 +163,6 @@ border:1px solid var(--line);border-radius:14px;
 .service-card h3{margin-bottom:5px}
 .service-card p{color:var(--muted)}
 
-/* معرض الأعمال */
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gallery-placeholder{
 min-height:150px;border:1px dashed #806d3b;
@@ -181,7 +170,6 @@ border-radius:12px;display:grid;place-items:center;
 color:var(--muted);text-align:center;padding:10px;
 }
 
-/* من نحن */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
 .about-art{
 min-height:250px;display:grid;place-items:center;
@@ -189,7 +177,6 @@ background:var(--surface2);border-radius:15px;font-size:80px;
 }
 .about-copy p{color:var(--muted);margin:10px 0}
 
-/* التواصل */
 .contact-box{
 background:linear-gradient(135deg,#142d1b,#0e1c13);
 border:1px solid #806d3b;border-radius:17px;
@@ -198,7 +185,6 @@ padding:30px;text-align:center;
 .contact-box p{color:var(--muted);margin:8px}
 .address{color:var(--gold);margin:15px}
 
-/* العروض ومعرض الأعمال بالرئيسية */
 .home-panels{background:#07110c;padding:35px 0 10px}
 .home-panel{margin-bottom:38px}
 .home-panel-title{text-align:center;margin-bottom:20px}
@@ -223,7 +209,6 @@ display:grid;place-items:center;text-align:center;
 color:var(--muted);font-size:12px;padding:8px;
 }
 
-/* الفوتر */
 footer{background:#040a06;border-top:1px solid var(--line);padding:25px 0}
 .footer-row{
 display:flex;justify-content:space-between;
@@ -240,7 +225,6 @@ display:inline-block;border:1px solid var(--gold);
 color:var(--gold);padding:6px 13px;border-radius:8px;margin-top:8px;
 }
 
-/* الموبايل */
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .detail{grid-template-columns:1fr}
@@ -260,8 +244,6 @@ main>section.hero{padding:0}
 .brand-info h1{font-size:19px}
 .brand-info .brand-address{font-size:11px}
 .brand-info .brand-description{font-size:10px}
-.header-contact{width:100%}
-.header-contact .btn{display:block;text-align:center}
 .nav{padding:10px 0}
 .nav-links{gap:9px 15px;font-size:11px}
 .hero-content{min-height:360px;padding:50px 0}
@@ -280,14 +262,10 @@ main>section.hero{padding:0}
 <div class="brand-info">
 <h1>شركة الهدى</h1>
 <div class="brand-subtitle">لتجارة النجيل الصناعي</div>
-<div class="brand-address">📍 دكرنس – المنصورة – الدقهلية</div>
 <div class="brand-description">النجيل الصناعي ومستلزمات وتجهيزات الملاعب</div>
+<div class="brand-address">📍 دكرنس – المنصورة – الدقهلية</div>
 </div>
 </a>
-
-<div class="header-contact">
-<a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">💬 واتساب الشركة</a>
-</div>
 </div>
 
 <div class="nav">
@@ -306,7 +284,6 @@ main>section.hero{padding:0}
 
 <main>
 
-<!-- الرئيسية -->
 <section class="hero active-page" id="home">
 <div class="container">
 <div class="hero-content">
@@ -369,7 +346,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- الأقسام -->
 <section id="categories">
 <div class="container">
 <div class="heading">
@@ -381,7 +357,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- المنتجات -->
 <section class="products-section" id="browse">
 <div class="container">
 <div class="back-row">
@@ -401,7 +376,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- تفاصيل المنتج -->
 <section id="productDetail">
 <div class="container">
 <div class="back-row">
@@ -421,7 +395,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- الخدمات -->
 <section id="services">
 <div class="container">
 <div class="heading">
@@ -445,7 +418,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- معرض الأعمال -->
 <section class="gallery-section" id="gallery">
 <div class="container">
 <div class="heading">
@@ -461,7 +433,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- من نحن -->
 <section id="about">
 <div class="container about-grid">
 <div class="about-art">🌱⚽</div>
@@ -475,7 +446,6 @@ main>section.hero{padding:0}
 </div>
 </section>
 
-<!-- التواصل -->
 <section id="contact">
 <div class="container">
 <div class="contact-box">
@@ -558,7 +528,6 @@ const products=[
 {id:10,sub:"lights",name:"الكشافات",category:"تجهيزات الملعب",icon:"💡",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"}
 ];
 
-/* التنقل */
 const pages=Array.from(document.querySelectorAll("main>section"));
 let historyStack=[];
 let currentSub="";
@@ -607,7 +576,6 @@ show(prev.id);
 }
 }
 
-/* الأقسام الرئيسية */
 function renderCategories(){
 const grid=document.getElementById("categoryGrid");
 
@@ -653,7 +621,6 @@ document.getElementById("browseEmpty").style.display="none";
 show("browse");
 }
 
-/* التصنيفات الفرعية */
 function openSub(subId,catName,subName){
 const category=catalog.find(item=>item.name===catName);
 if(!category)return;
@@ -677,7 +644,6 @@ renderProductList(list);
 show("browse");
 }
 
-/* المنتجات */
 function renderProductList(list){
 const grid=document.getElementById("browseGrid");
 currentItems=list;
@@ -702,7 +668,6 @@ grid.innerHTML=list.map(product=>`
 document.getElementById("browseEmpty").style.display=list.length?"none":"block";
 }
 
-/* تفاصيل المنتج */
 function openProduct(id){
 const product=products.find(item=>item.id===id);
 if(!product)return;
@@ -731,7 +696,6 @@ document.getElementById("detailWhatsApp").href=
 show("productDetail");
 }
 
-/* البحث */
 document.getElementById("searchInput").addEventListener("input",function(){
 const query=this.value.trim().toLowerCase();
 if(!currentSub)return;
@@ -744,10 +708,8 @@ product.sub===currentSub&&
 renderProductList(list);
 });
 
-/* تشغيل الأقسام */
 renderCategories();
 
-/* روابط القائمة والشعار */
 document.addEventListener("click",function(event){
 const link=event.target.closest('a[href^="#"]');
 if(!link)return;
