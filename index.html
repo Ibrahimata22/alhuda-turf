@@ -3,518 +3,309 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07110c">
-<meta name="description" content="شركة الهدى لتجارة النجيل الصناعي ومستلزمات وتجهيزات الملاعب - دكرنس، المنصورة، الدقهلية.">
 <title>شركة الهدى لتجارة النجيل الصناعي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
 :root{--bg:#07110c;--surface:#101d15;--surface2:#17291d;--green:#239b45;--light:#4ade78;--gold:#d6b45c;--text:#f5f7f3;--muted:#aab8ad;--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 .container{width:min(1160px,92%);margin:auto}
-
-.topbar{background:#040a06;color:var(--muted);font-size:12px;padding:7px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-
-header{position:sticky;top:0;z-index:50;background:rgba(7,17,12,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.topbar{background:#040a06;color:var(--muted);font-size:12px;padding:7px}
+.topbar .container,.nav,.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:#07110cf5;border-bottom:1px solid var(--line)}
+.nav{min-height:76px;padding:10px 0}
 .logo{display:flex;align-items:center;gap:10px}
-.logo-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#239b45,#10451f);font-size:24px}
-.logo h1{font-size:17px;color:var(--gold);line-height:1.4}
+.logo-icon{background:#174d29;border-radius:12px;padding:5px 12px;font-size:25px}
+.logo h1{font-size:17px;color:var(--gold)}
 .logo small{font-size:11px;color:var(--muted)}
-.nav-links{display:flex;gap:15px;align-items:center;font-size:13px;flex-wrap:wrap}
+.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
 .nav-links a:hover,.nav-links a.active{color:var(--light)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:white;padding:10px 18px;border-radius:10px;font-weight:800;border:0;transition:.2s}
-.btn:hover{background:#197d37;transform:translateY(-2px)}
+.btn{display:inline-block;background:var(--green);color:white;padding:10px 17px;border:0;border-radius:9px;font-weight:800;cursor:pointer}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-
-main>section{display:none;padding:68px 0}
+main>section{display:none;padding:55px 0}
 main>section.active-page{display:block}
 main>section.hero.active-page{display:flex}
-
-.hero{min-height:480px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(5,16,9,.97),rgba(5,16,9,.72)),repeating-linear-gradient(135deg,#12351d 0 2px,#0b2113 2px 18px)}
-.hero:after{content:"🌱";position:absolute;left:7%;top:50%;transform:translateY(-50%);font-size:clamp(130px,24vw,270px);opacity:.12}
-.hero-content{position:relative;z-index:1;max-width:720px;padding:65px 0}
-.eyebrow{color:var(--gold);font-weight:800;font-size:14px}
-.hero h2{font-size:clamp(30px,5vw,52px);line-height:1.45;margin:12px 0}
+.hero{min-height:430px;align-items:center;background:linear-gradient(90deg,#06130bea,#06130b99),repeating-linear-gradient(135deg,#12351d 0 2px,#0b2113 2px 18px)}
+.hero-content{max-width:700px;padding:55px 0}
+.eyebrow{color:var(--gold);font-weight:800;font-size:13px}
+.hero h2{font-size:clamp(30px,5vw,49px);line-height:1.5;margin:12px 0}
 .hero h2 span{color:var(--light)}
-.hero p{color:#c4d0c6;max-width:600px;margin-bottom:24px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-
-.heading{text-align:center;margin-bottom:32px}
-.heading h2{font-size:29px;margin:4px 0}
-.heading p{color:var(--muted);font-size:14px}
-
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.category-card{display:block;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:15px;padding:23px;text-align:center;transition:.2s}
-.category-card:hover{border-color:var(--green);transform:translateY(-4px)}
-.category-card .icon{font-size:34px}
-.category-card h3{font-size:17px;margin:5px 0}
-.category-card p{font-size:12px;color:var(--muted)}
-
+.hero p,.muted{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.heading{text-align:center;margin-bottom:28px}
+.heading h2{font-size:27px;margin:5px}
+.heading p{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile,.product{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.tile{padding:22px;text-align:center;cursor:pointer}
+.tile:hover,.product:hover{border-color:var(--green);transform:translateY(-3px)}
+.tile .emoji{font-size:39px}
+.tile h3{font-size:17px;margin:5px}
+.tile p{font-size:12px;color:var(--muted)}
 .products-section,.gallery-section{background:#0a160e}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.search{flex:1;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 15px;color:white;outline:none}
-.search:focus{border-color:var(--green)}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter{background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:9px;font-size:12px;cursor:pointer}
-.filter.active,.filter:hover{background:var(--green);color:white;border-color:var(--green)}
-
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.product{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
-.product:hover{transform:translateY(-4px);border-color:rgba(74,222,120,.5)}
-.product-photo{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#173d22,#102619);font-size:54px;color:var(--gold)}
-.product-body{padding:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.search{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);padding:11px 14px;border-radius:9px;color:white;outline:none}
+.product-photo{height:180px;background:linear-gradient(135deg,#173d22,#102619);display:grid;place-items:center;overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover}
+.product-photo .emoji{font-size:65px}
+.product-body{padding:15px}
 .tag{font-size:11px;color:var(--gold);font-weight:800}
-.product h3{font-size:18px;margin:4px 0}
+.product h3{font-size:18px;margin:5px 0}
 .product p{font-size:12px;color:var(--muted);min-height:42px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
-.price{font-size:12px;color:var(--light);font-weight:800}
-.wa{background:#168b46;color:white;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:800}
-.empty{display:none;text-align:center;color:var(--muted);padding:28px;grid-column:1/-1}
-
-.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.service-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:23px;display:flex;gap:15px;align-items:center}
-.service-card .icon{font-size:35px}
-.service-card p{font-size:12px;color:var(--muted)}
-
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.gallery-placeholder{min-height:175px;border:1px dashed rgba(214,180,92,.35);border-radius:14px;background:var(--surface);display:grid;place-items:center;text-align:center;color:var(--muted);padding:15px}
-.gallery-placeholder span{font-size:38px;color:var(--gold)}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.about-art{min-height:280px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#102519 0 10px,#173822 10px 20px);font-size:85px}
-.about-copy h2{font-size:27px;margin:5px 0 12px}
-.about-copy p{color:var(--muted);font-size:14px;margin-bottom:10px}
-
-.contact-box{background:linear-gradient(135deg,#142d1b,#0e1c13);border:1px solid rgba(214,180,92,.3);border-radius:18px;padding:32px;text-align:center}
-.contact-box h2{font-size:27px}
-.contact-box p{color:var(--muted);margin:8px 0}
-.address{color:var(--gold);font-weight:800;margin:15px 0}
-
-footer{background:#040a06;border-top:1px solid var(--line);padding:27px 0 18px}
-.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.footer-row p{font-size:12px;color:var(--muted)}
-.marketing{text-align:center;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
-.marketing p{font-size:12px;color:var(--muted);margin-bottom:8px}
-.marketing a{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:7px 15px;font-size:12px}
-.copyright{text-align:center;color:#718075;font-size:11px;margin-top:18px}
-
-@media(max-width:850px){
-.nav{flex-wrap:wrap;padding:12px 0}
-.nav-links{order:3;width:100%;justify-content:space-between}
-.category-grid{grid-template-columns:repeat(2,1fr)}
-.product-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
-.topbar .container{justify-content:center;text-align:center}
-.nav-links{gap:8px;font-size:11px}
-.nav>.btn{font-size:11px;padding:8px 10px}
-.hero{min-height:410px}
-main>section{padding:52px 0}
-.heading h2{font-size:24px}
-.category-grid,.product-grid,.service-grid,.about-grid{grid-template-columns:1fr}
-.gallery-grid{grid-template-columns:repeat(2,1fr)}
-.gallery-placeholder{min-height:130px}
-.about-art{min-height:190px}
-.contact-box{padding:24px 14px}
-.footer-row{justify-content:center;text-align:center}
-}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;flex-wrap:wrap}
+.price{color:var(--light);font-size:13px;font-weight:800}
+.wa{display:inline-block;background:#168b46;color:white;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800}
+.back-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.back-btn{background:var(--surface2);border:1px solid var(--line);color:white;padding:8px 15px;border-radius:9px;cursor:pointer}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
+.detail-photo{height:340px;border-radius:15px;overflow:hidden;background:var(--surface2);display:grid;place-items:center}
+.detail-photo img{width:100%;height:100%;object-fit:cover}
+.detail-photo .emoji{font-size:100px}
+.detail-info{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px}
+.detail-info h2{font-size:25px;margin:5px 0 12px}
+.detail-info p{color:var(--muted);white-space:pre-line}
+.detail-price{font-size:22px;color:var(--light);font-weight:900;margin:18px 0}
+.detail-info .btn{margin-top:12px}
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.service-card{background:var(--surface);padding:22px;border:1px solid var(--line);border-radius:14px}
+.service-card h3{margin-bottom:5px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-placeholder{min-height:150px;border:1px dashed #806d3b;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.about-art{min-height:250px;display:grid;place-items:center;background:var(--surface2);border-radius:15px;font-size:80px}
+.about-copy p{color:var(--muted);margin:10px 0}
+.contact-box{background:linear-gradient(135deg,#142d1b,#0e1c13);border:1px solid #806d3b;border-radius:17px;padding:30px;text-align:center}
+.contact-box p{color:var(--muted);margin:8px}
+.address{color:var(--gold);margin:15px}
+footer{background:#040a06;border-top:1px solid var(--line);padding:25px 0}
+.marketing{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:16px;color:var(--muted);font-size:12px}
+.marketing a{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 13px;border-radius:8px;margin-top:8px}
+.empty{display:none;text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.nav-links{width:100%;justify-content:space-between}.detail{grid-template-columns:1fr}}
+@media(max-width:550px){main>section{padding:40px 0}.grid,.service-grid,.about-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}.topbar .container{justify-content:center;text-align:center}.nav{justify-content:center}.nav-links{gap:9px;font-size:11px}.hero{min-height:390px}.detail-photo{height:240px}}
 </style>
 </head>
-
 <body>
-<div class="topbar">
-<div class="container">
+
+<div class="topbar"><div class="container">
 <span>📍 دكرنس – المنصورة – الدقهلية</span>
 <span>🌱 النجيل الصناعي ومستلزمات وتجهيزات الملاعب</span>
-</div>
-</div>
+</div></div>
 
-<header>
-<div class="container nav">
-<a class="logo" href="#home">
-<div class="logo-icon">🌱</div>
-<div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div>
-</a>
-
+<header><div class="container nav">
+<a class="logo" href="#home"><div class="logo-icon">🌱</div><div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div></a>
 <nav class="nav-links">
-<a href="#home">الرئيسية</a>
-<a href="#categories">الأقسام</a>
-<a href="#products">المنتجات</a>
-<a href="#services">التركيب والصيانة</a>
-<a href="#gallery">معرض الأعمال</a>
-<a href="#about">من نحن</a>
-<a href="#contact">تواصل معنا</a>
+<a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#services">التركيب والصيانة</a><a href="#gallery">معرض الأعمال</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a>
 </nav>
-
 <a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">واتساب الشركة</a>
-</div>
-</header>
+</div></header>
 
 <main>
-
-<section class="hero active-page" id="home">
-<div class="container">
-<div class="hero-content">
+<section class="hero active-page" id="home"><div class="container"><div class="hero-content">
 <div class="eyebrow">الجودة والثقة في تجهيز الملاعب</div>
 <h2>كل ما تحتاجه لتجهيز ملعبك <span>في مكان واحد</span></h2>
 <p>شركة الهدى لتجارة النجيل الصناعي ومستلزمات وتجهيزات الملاعب. تصفح المنتجات والخدمات وتواصل معنا للاستفسار عن التفاصيل والأسعار.</p>
-<div class="actions">
-<a class="btn" href="#categories">تصفح الأقسام</a>
-<a class="btn btn-outline" href="https://wa.me/201099982670" target="_blank" rel="noopener">تواصل معنا</a>
-</div>
-</div>
-</div>
-</section>
+<div class="actions"><button class="btn" onclick="go('categories')">تصفح الأقسام</button><a class="btn btn-outline" href="https://wa.me/201099982670" target="_blank" rel="noopener">تواصل معنا</a></div>
+</div></div></section>
 
-<section id="categories">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">تصفح حسب القسم</div>
-<h2>أقسام الشركة</h2>
-<p>اختار القسم للوصول إلى المنتجات أو الخدمات المرتبطة به.</p>
-</div>
+<section id="categories"><div class="container">
+<div class="heading"><div class="eyebrow">تصفح حسب القسم</div><h2>أقسام الشركة</h2><p>اختار القسم للوصول إلى الأنواع والمنتجات.</p></div>
+<div class="grid" id="categoryGrid"></div>
+</div></section>
 
-<div class="category-grid">
-<a class="category-card" href="#products" data-filter-category="turf">
-<div class="icon">🌱</div><h3>النجيلة</h3>
-<p>نجيل جديد ومستعمل وخيارات التغيير</p>
-</a>
+<section class="products-section" id="browse"><div class="container">
+<div class="back-row"><button class="back-btn" onclick="goBack()">← رجوع</button><div class="breadcrumb" id="crumb"></div></div>
+<div class="heading"><div class="eyebrow">تصفح المنتجات</div><h2 id="browseTitle"></h2><p id="browseDescription"></p></div>
+<div class="tools"><input class="search" id="searchInput" type="search" placeholder="ابحث عن نوع..."></div>
+<div class="grid" id="browseGrid"></div>
+<div class="empty" id="browseEmpty">لا توجد نتائج مطابقة.</div>
+</div></section>
 
-<a class="category-card" href="#products" data-filter-category="supplies">
-<div class="icon">🧰</div><h3>مستلزمات النجيلة</h3>
-<p>الربر والتيب واللزق والسليكا والرمل الحلواني</p>
-</a>
+<section id="productDetail"><div class="container">
+<div class="back-row"><button class="back-btn" onclick="goBack()">← رجوع للأنواع</button><div class="breadcrumb" id="detailCrumb"></div></div>
+<div class="detail">
+<div class="detail-photo" id="detailPhoto"></div>
+<div class="detail-info">
+<div class="eyebrow" id="detailCategory"></div>
+<h2 id="detailName"></h2>
+<p id="detailDescription"></p>
+<div class="detail-price" id="detailPrice"></div>
+<a class="btn" id="detailWhatsApp" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+</div>
+</div>
+</div></section>
 
-<a class="category-card" href="#products" data-filter-category="equipment">
-<div class="icon">🏟️</div><h3>تجهيزات الملعب</h3>
-<p>الشبك المحيط بالملعب والكشافات</p>
-</a>
-
-<a class="category-card" href="#services">
-<div class="icon">🛠️</div><h3>خدمات التركيب والصيانة</h3>
-<p>تركيب النجيلة وصيانتها</p>
-</a>
-</div>
-</div>
-</section>
-
-<section class="products-section" id="products">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">منتجات شركة الهدى</div>
-<h2>المنتجات</h2>
-<p>للاستفسار عن السعر والتفاصيل اضغط على زر واتساب الخاص بالمنتج.</p>
-</div>
-
-<div class="tools">
-<input class="search" id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
-<div class="filters">
-<button class="filter active" data-filter="all">الكل</button>
-<button class="filter" data-filter="turf">النجيلة</button>
-<button class="filter" data-filter="supplies">مستلزمات النجيلة</button>
-<button class="filter" data-filter="equipment">تجهيزات الملعب</button>
-</div>
-</div>
-
-<div class="product-grid" id="productGrid">
-
-<article class="product" data-category="turf" data-name="نجيل جديد">
-<div class="product-photo">🌱</div>
-<div class="product-body">
-<span class="tag">قسم النجيلة</span>
-<h3>نجيل جديد</h3>
-<p>النجيل الصناعي الجديد. التفاصيل والأنواع عند الاستفسار.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="نجيل جديد">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="turf" data-name="نجيل مستعمل">
-<div class="product-photo">🌿</div>
-<div class="product-body">
-<span class="tag">قسم النجيلة</span>
-<h3>نجيل مستعمل</h3>
-<p>النجيل الصناعي المستعمل. الحالة والتفاصيل عند الاستفسار.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="نجيل مستعمل">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="turf" data-name="تغيير النجيل المستعمل بالجديد">
-<div class="product-photo">🔄</div>
-<div class="product-body">
-<span class="tag">قسم النجيلة</span>
-<h3>تغيير المستعمل بالجديد</h3>
-<p>خيار تغيير النجيل المستعمل بالنجيل الجديد.</p>
-<div class="product-bottom">
-<span class="price">التفاصيل عند الاستفسار</span>
-<a class="wa" href="#" data-product="تغيير النجيل المستعمل بالجديد">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="supplies" data-name="الربر">
-<div class="product-photo">⚫</div>
-<div class="product-body">
-<span class="tag">مستلزمات النجيلة</span>
-<h3>الربر</h3>
-<p>الربر المستخدم ضمن مستلزمات تجهيز الملاعب.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="الربر">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="supplies" data-name="التيب">
-<div class="product-photo">🧵</div>
-<div class="product-body">
-<span class="tag">مستلزمات النجيلة</span>
-<h3>التيب</h3>
-<p>تيب أعمال تركيب وربط النجيل الصناعي.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="التيب">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="supplies" data-name="اللزق">
-<div class="product-photo">🧴</div>
-<div class="product-body">
-<span class="tag">مستلزمات النجيلة</span>
-<h3>اللزق</h3>
-<p>مستلزمات اللصق المستخدمة في أعمال النجيل.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="اللزق">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="supplies" data-name="السليكا">
-<div class="product-photo">🏖️</div>
-<div class="product-body">
-<span class="tag">مستلزمات النجيلة</span>
-<h3>السليكا</h3>
-<p>رمل السيليكا ضمن مستلزمات تجهيز النجيل.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="السليكا">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="supplies" data-name="الرمل الحلواني">
-<div class="product-photo">⏳</div>
-<div class="product-body">
-<span class="tag">مستلزمات النجيلة</span>
-<h3>الرمل الحلواني</h3>
-<p>الرمل الحلواني. المواصفات والتفاصيل عند الاستفسار.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="الرمل الحلواني">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="equipment" data-name="الشبك المحيط بالملعب">
-<div class="product-photo">🥅</div>
-<div class="product-body">
-<span class="tag">تجهيزات الملعب</span>
-<h3>الشبك المحيط بالملعب</h3>
-<p>شبك محيط بالملعب. المقاسات والتفاصيل عند الاستفسار.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="الشبك المحيط بالملعب">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<article class="product" data-category="equipment" data-name="الكشافات">
-<div class="product-photo">💡</div>
-<div class="product-body">
-<span class="tag">تجهيزات الملعب</span>
-<h3>الكشافات</h3>
-<p>كشافات إضاءة الملاعب. التفاصيل عند الاستفسار.</p>
-<div class="product-bottom">
-<span class="price">السعر عند الاستفسار</span>
-<a class="wa" href="#" data-product="الكشافات">استفسر عبر واتساب</a>
-</div>
-</div>
-</article>
-
-<div class="empty" id="emptyMessage">لا توجد منتجات مطابقة لبحثك.</div>
-</div>
-</div>
-</section>
-
-<section id="services">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">خدمات الشركة</div>
-<h2>خدمات التركيب والصيانة</h2>
-<p>للتعرف على تفاصيل الخدمة وتحديد المطلوب، تواصل معنا مباشرة.</p>
-</div>
-
+<section id="services"><div class="container">
+<div class="heading"><div class="eyebrow">خدمات الشركة</div><h2>خدمات التركيب والصيانة</h2><p>للتعرف على تفاصيل الخدمة تواصل معنا.</p></div>
 <div class="service-grid">
-<div class="service-card">
-<div class="icon">🛠️</div>
-<div><h3>تركيب النجيلة</h3><p>خدمة تركيب النجيل الصناعي.</p></div>
+<div class="service-card"><h3>🛠️ تركيب النجيلة</h3><p class="muted">خدمة تركيب النجيل الصناعي.</p></div>
+<div class="service-card"><h3>♻️ صيانة النجيلة</h3><p class="muted">خدمات صيانة النجيل الصناعي.</p></div>
 </div>
-<div class="service-card">
-<div class="icon">♻️</div>
-<div><h3>صيانة النجيلة</h3><p>خدمات صيانة النجيل الصناعي.</p></div>
-</div>
-</div>
+<div style="text-align:center;margin-top:22px"><a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">استفسر عن الخدمات</a></div>
+</div></section>
 
-<div style="text-align:center;margin-top:24px">
-<a class="btn" href="https://wa.me/201099982670?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9" target="_blank" rel="noopener">استفسر عن الخدمات</a>
-</div>
-</div>
-</section>
+<section class="gallery-section" id="gallery"><div class="container">
+<div class="heading"><div class="eyebrow">أعمالنا</div><h2>معرض الأعمال</h2><p>سيتم إضافة صور المشاريع الحقيقية لاحقًا.</p></div>
+<div class="gallery-grid"><div class="gallery-placeholder">📷 صورة مشروع قريبًا</div><div class="gallery-placeholder">📷 صورة مشروع قريبًا</div><div class="gallery-placeholder">📷 صورة مشروع قريبًا</div></div>
+</div></section>
 
-<section class="gallery-section" id="gallery">
-<div class="container">
-<div class="heading">
-<div class="eyebrow">أعمالنا</div>
-<h2>معرض الأعمال</h2>
-<p>سيتم إضافة صور المنتجات والملاعب الحقيقية بعد استلامها.</p>
-</div>
-<div class="gallery-grid">
-<div class="gallery-placeholder"><div><span>📷</span><p>صورة مشروع قريبًا</p></div></div>
-<div class="gallery-placeholder"><div><span>📷</span><p>صورة مشروع قريبًا</p></div></div>
-<div class="gallery-placeholder"><div><span>📷</span><p>صورة مشروع قريبًا</p></div></div>
-</div>
-</div>
-</section>
+<section id="about"><div class="container about-grid">
+<div class="about-art">🌱⚽</div><div class="about-copy"><div class="eyebrow">من نحن</div><h2>شركة الهدى لتجارة النجيل الصناعي</h2>
+<p>نعرض منتجات النجيل الصناعي ومستلزمات وتجهيزات الملاعب، بالإضافة إلى خدمات التركيب والصيانة.</p>
+<p>للاستفسار عن الأنواع والأسعار والتفاصيل، يمكنكم التواصل معنا مباشرة عبر واتساب الشركة.</p><p style="color:var(--gold)">تحت إدارة أبو كنزى</p>
+</div></div></section>
 
-<section id="about">
-<div class="container about-grid">
-<div class="about-art">🌱⚽</div>
-<div class="about-copy">
-<div class="eyebrow">من نحن</div>
-<h2>شركة الهدى لتجارة النجيل الصناعي</h2>
-<p>نعرض من خلال الموقع منتجات النجيل الصناعي ومستلزمات وتجهيزات الملاعب، بالإضافة إلى خدمات التركيب والصيانة.</p>
-<p>للاستفسار عن الأنواع والأسعار والتفاصيل، يمكنكم التواصل معنا مباشرة عبر واتساب الشركة.</p>
-<p style="color:var(--gold);font-weight:800">تحت إدارة أبو كنزى</p>
-</div>
-</div>
-</section>
-
-<section id="contact">
-<div class="container">
-<div class="contact-box">
-<div class="eyebrow">يسعدنا تواصلكم</div>
-<h2>تواصل مع شركة الهدى</h2>
-<p>للاستفسار عن المنتجات والأسعار والخدمات.</p>
+<section id="contact"><div class="container"><div class="contact-box">
+<div class="eyebrow">يسعدنا تواصلكم</div><h2>تواصل مع شركة الهدى</h2><p>للاستفسار عن المنتجات والأسعار والخدمات.</p>
 <div class="address">📍 دكرنس – المنصورة – الدقهلية</div>
 <a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">💬 تواصل عبر واتساب</a>
-</div>
-</div>
-</section>
-
+</div></div></section>
 </main>
 
-<footer>
-<div class="container">
+<footer><div class="container">
 <div class="footer-row">
-<div class="logo">
-<div class="logo-icon">🌱</div>
-<div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div>
+<div class="logo"><div class="logo-icon">🌱</div><div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div></div>
+<p class="muted">📍 دكرنس – المنصورة – الدقهلية</p><p class="muted">تحت إدارة أبو كنزى</p>
 </div>
-<p>📍 دكرنس – المنصورة – الدقهلية</p>
-<p>تحت إدارة أبو كنزى</p>
-</div>
-
-<div class="marketing">
-<p>تصميم وتنفيذ المواقع الإلكترونية بواسطة إبراهيم عطا</p>
-<a href="https://wa.me/201556732851?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%8A." target="_blank" rel="noopener">أنشئ موقعك الخاص</a>
-</div>
-
-<div class="copyright">جميع الحقوق محفوظة © شركة الهدى لتجارة النجيل الصناعي</div>
-</div>
-</footer>
+<div class="marketing">تصميم وتنفيذ المواقع الإلكترونية بواسطة إبراهيم عطا<br>
+<a href="https://wa.me/201556732851" target="_blank" rel="noopener">أنشئ موقعك الخاص</a></div>
+</div></footer>
 
 <script>
-const companyWhatsApp="201099982670";
-const cards=[...document.querySelectorAll(".product")];
-const search=document.getElementById("searchInput");
-const filters=[...document.querySelectorAll(".filter")];
-const empty=document.getElementById("emptyMessage");
-let activeFilter="all";
+const WA="201099982670";
 
-function filterProducts(){
-const q=search.value.trim().toLowerCase();
-let count=0;
-cards.forEach(card=>{
-const matchCategory=activeFilter==="all"||card.dataset.category===activeFilter;
-const matchText=(card.dataset.name+" "+card.querySelector("p").textContent).toLowerCase().includes(q);
-const show=matchCategory&&matchText;
-card.style.display=show?"":"none";
-if(show)count++;
-});
-empty.style.display=count?"none":"block";
+/* الأقسام والأنواع المبدئية. ستصبح بياناتها من قاعدة البيانات عند تنفيذ لوحة الإدارة. */
+const catalog=[
+ {id:"turf",name:"النجيلة",icon:"🌱",description:"أنواع النجيل الصناعي",subs:[
+  {id:"new",name:"نجيلة جديدة",icon:"🌱",description:"النجيل الصناعي الجديد"},
+  {id:"used",name:"نجيلة مستعملة",icon:"🌿",description:"النجيل الصناعي المستعمل"},
+  {id:"replace",name:"تغيير النجيل المستعمل بالجديد",icon:"🔄",description:"خدمة تغيير النجيل"}
+ ]},
+ {id:"supplies",name:"مستلزمات النجيلة",icon:"🧰",description:"كل مستلزمات تركيب وتجهيز النجيل",subs:[
+  {id:"rubber",name:"الربر",icon:"⚫"},{id:"tape",name:"التيب",icon:"🧵"},
+  {id:"glue",name:"اللزق",icon:"🧴"},{id:"silica",name:"السليكا",icon:"🏖️"},
+  {id:"sand",name:"الرمل الحلواني",icon:"⏳"}
+ ]},
+ {id:"equipment",name:"تجهيزات الملعب",icon:"🏟️",description:"تجهيزات ومستلزمات الملعب",subs:[
+  {id:"net",name:"الشبك المحيط بالملعب",icon:"🥅"},{id:"lights",name:"الكشافات",icon:"💡"}
+ ]}
+];
+
+/* منتجات تجريبية بأسماء الأقسام فقط، بدون صور أو أسعار مخترعة. */
+const products=[
+ {id:1,sub:"new",name:"نجيلة جديدة",category:"النجيلة",icon:"🌱",description:"تواصل مع الشركة لمعرفة الأنواع والمواصفات المتاحة.",price:"السعر عند الاستفسار"},
+ {id:2,sub:"used",name:"نجيلة مستعملة",category:"النجيلة",icon:"🌿",description:"تواصل مع الشركة لمعرفة الحالة والتفاصيل المتاحة.",price:"السعر عند الاستفسار"},
+ {id:3,sub:"replace",name:"تغيير النجيل المستعمل بالجديد",category:"النجيلة",icon:"🔄",description:"تواصل مع الشركة لمعرفة تفاصيل الخدمة.",price:"التفاصيل عند الاستفسار"},
+ {id:4,sub:"rubber",name:"الربر",category:"مستلزمات النجيلة",icon:"⚫",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
+ {id:5,sub:"tape",name:"التيب",category:"مستلزمات النجيلة",icon:"🧵",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
+ {id:6,sub:"glue",name:"اللزق",category:"مستلزمات النجيلة",icon:"🧴",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
+ {id:7,sub:"silica",name:"السليكا",category:"مستلزمات النجيلة",icon:"🏖️",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
+ {id:8,sub:"sand",name:"الرمل الحلواني",category:"مستلزمات النجيلة",icon:"⏳",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
+ {id:9,sub:"net",name:"الشبك المحيط بالملعب",category:"تجهيزات الملعب",icon:"🥅",description:"تواصل مع الشركة لمعرفة التفاصيل والمقاسات.",price:"السعر عند الاستفسار"},
+ {id:10,sub:"lights",name:"الكشافات",category:"تجهيزات الملعب",icon:"💡",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"}
+];
+
+const pages=[...document.querySelectorAll("main>section")];
+let historyStack=[];
+let currentSub="";
+let currentItems=[];
+let currentTitle="";
+
+function show(id){
+ pages.forEach(p=>p.classList.toggle("active-page",p.id===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function go(id){
+ historyStack.push({type:"page",id:document.querySelector("main>section.active-page")?.id||"home"});
+ show(id);
+}
+function goBack(){
+ const prev=historyStack.pop();
+ if(!prev){show("categories");return;}
+ if(prev.type==="browse"){renderBrowse(prev.sub,prev.title);return;}
+ show(prev.id);
 }
 
-search.addEventListener("input",filterProducts);
-
-filters.forEach(btn=>btn.addEventListener("click",()=>{
-activeFilter=btn.dataset.filter;
-filters.forEach(b=>b.classList.toggle("active",b===btn));
-filterProducts();
-}));
-
-document.querySelectorAll("[data-filter-category]").forEach(link=>link.addEventListener("click",()=>{
-activeFilter=link.dataset.filterCategory;
-filters.forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));
-filterProducts();
-}));
-
-document.querySelectorAll("[data-product]").forEach(link=>link.addEventListener("click",event=>{
-event.preventDefault();
-const name=link.dataset.product;
-const msg="السلام عليكم، أريد الاستفسار عن: "+name+" من شركة الهدى لتجارة النجيل الصناعي. برجاء معرفة السعر والتفاصيل.";
-window.open("https://wa.me/"+companyWhatsApp+"?text="+encodeURIComponent(msg),"_blank","noopener");
-}));
-
-const sections=[...document.querySelectorAll("main>section[id]")];
-const navLinks=[...document.querySelectorAll(".nav-links a")];
-
-function showPage(id,push=true){
-const target=sections.some(s=>s.id===id)?id:"home";
-sections.forEach(s=>s.classList.toggle("active-page",s.id===target));
-navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+target));
-if(push&&location.hash!=="#"+target)history.pushState({page:target},"","#"+target);
-window.scrollTo({top:0,behavior:"smooth"});
+function renderCategories(){
+ const grid=document.getElementById("categoryGrid");
+ grid.innerHTML=catalog.map(c=>`
+ <div class="tile" onclick="openCategory('${c.id}')">
+ <div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${c.description}</p>
+ </div>`).join("");
 }
-
-document.addEventListener("click",event=>{
-const a=event.target.closest('a[href^="#"]');
-if(!a)return;
-const id=a.getAttribute("href").slice(1);
-if(!sections.some(s=>s.id===id))return;
-event.preventDefault();
-showPage(id);
+function openCategory(id){
+ const cat=catalog.find(c=>c.id===id);if(!cat)return;
+ historyStack.push({type:"page",id:"categories"});
+ currentItems=cat.subs;currentTitle=cat.name;currentSub="";
+ document.getElementById("browseTitle").textContent=cat.name;
+ document.getElementById("browseDescription").textContent="اختار النوع لعرض المنتجات المتاحة.";
+ document.getElementById("crumb").textContent="الأقسام / "+cat.name;
+ document.getElementById("searchInput").value="";
+ document.getElementById("browseGrid").innerHTML=cat.subs.map(s=>`
+ <div class="tile" onclick="openSub('${s.id}','${cat.name}','${s.name}')">
+ <div class="emoji">${s.icon}</div><h3>${s.name}</h3><p>اضغط لعرض الأنواع والتفاصيل</p>
+ </div>`).join("");
+ document.getElementById("browseEmpty").style.display="none";
+ show("browse");
+}
+function openSub(subId,catName,subName){
+ historyStack.push({type:"browse",sub:catalog.find(c=>c.name===catName)?.id,title:catName});
+ currentSub=subId;currentTitle=subName;
+ const list=products.filter(p=>p.sub===subId);
+ document.getElementById("browseTitle").textContent=subName;
+ document.getElementById("browseDescription").textContent="اختار المنتج لعرض الصور والتفاصيل والسعر والتواصل.";
+ document.getElementById("crumb").textContent=catName+" / "+subName;
+ document.getElementById("searchInput").value="";
+ renderProductList(list);
+ show("browse");
+}
+function renderProductList(list){
+ const grid=document.getElementById("browseGrid");
+ currentItems=list;
+ grid.innerHTML=list.map(p=>`
+ <article class="product">
+ <div class="product-photo"><span class="emoji">${p.icon||"🌱"}</span></div>
+ <div class="product-body"><span class="tag">${p.category}</span>
+ <h3>${p.name}</h3><p>${p.description}</p>
+ <div class="product-bottom"><span class="price">${p.price}</span>
+ <button class="btn" onclick="openProduct(${p.id})">عرض التفاصيل</button></div>
+ </div></article>`).join("");
+ document.getElementById("browseEmpty").style.display=list.length?"none":"block";
+}
+function openProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ historyStack.push({type:"browse",sub:currentSub,title:currentTitle});
+ document.getElementById("detailPhoto").innerHTML=`<span class="emoji">${p.icon||"🌱"}</span>`;
+ document.getElementById("detailCategory").textContent=p.category;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailDescription").textContent=p.description;
+ document.getElementById("detailPrice").textContent=p.price;
+ document.getElementById("detailCrumb").textContent=p.category+" / "+p.name;
+ const msg="السلام عليكم، أريد الاستفسار عن: "+p.name+" من شركة الهدى لتجارة النجيل الصناعي.";
+ document.getElementById("detailWhatsApp").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+ show("productDetail");
+}
+document.getElementById("searchInput").addEventListener("input",function(){
+ const q=this.value.trim().toLowerCase();
+ if(!currentSub)return;
+ const list=products.filter(p=>p.sub===currentSub&&
+ (p.name+" "+p.description).toLowerCase().includes(q));
+ renderProductList(list);
 });
+renderCategories();
 
-window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"home",false));
-window.addEventListener("hashchange",()=>showPage(location.hash.slice(1)||"home",false));
-showPage(location.hash.slice(1)||"home",false);
+/* تنقل الأقسام الرئيسية في نفس التبويب */
+document.addEventListener("click",function(e){
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const id=a.getAttribute("href").slice(1);
+ if(!pages.some(p=>p.id===id))return;
+ e.preventDefault();historyStack.push({type:"page",id:document.querySelector("main>section.active-page")?.id||"home"});show(id);
+});
 </script>
 </body>
 </html>
