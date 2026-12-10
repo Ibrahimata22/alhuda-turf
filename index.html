@@ -21,131 +21,277 @@
 --line:rgba(255,255,255,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 .container{width:min(1160px,92%);margin:auto}
-.topbar{background:#040a06;color:var(--muted);font-size:12px;padding:7px}
-.topbar .container,.nav,.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-header{position:sticky;top:0;z-index:20;background:#07110cf5;border-bottom:1px solid var(--line)}
-.nav{min-height:76px;padding:10px 0}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{background:#174d29;border-radius:12px;padding:5px 12px;font-size:25px}
-.logo h1{font-size:17px;color:var(--gold)}
-.logo small{font-size:11px;color:var(--muted)}
-.nav-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+
+/* الهيدر والشعار */
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(7,17,12,.97);
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px);
+}
+.header-main{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px;
+padding:16px 0;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.logo-icon{
+width:62px;height:62px;flex-shrink:0;
+display:grid;place-items:center;
+border-radius:18px;
+background:linear-gradient(145deg,#236c38,#0d2916);
+border:2px solid var(--gold);
+box-shadow:0 0 18px rgba(35,155,69,.2);
+font-size:34px;
+}
+.brand-info h1{color:var(--gold);font-size:23px;font-weight:900;line-height:1.4}
+.brand-subtitle{color:var(--light);font-size:13px;font-weight:800}
+.brand-address{color:var(--muted);font-size:12px;margin-top:3px}
+.brand-description{color:#d1d9d2;font-size:11px;margin-top:2px}
+.header-contact{flex-shrink:0}
+.header-contact .btn{white-space:nowrap}
+.nav{border-top:1px solid var(--line);padding:10px 0}
+.nav-links{
+display:flex;align-items:center;justify-content:center;
+gap:25px;flex-wrap:wrap;font-size:13px;font-weight:700;
+}
+.nav-links a{color:#e0e8e1;transition:.2s}
 .nav-links a:hover{color:var(--light)}
-.btn{display:inline-block;background:var(--green);color:white;padding:10px 17px;border:0;border-radius:9px;font-weight:800;cursor:pointer}
+
+/* الأزرار */
+.btn{
+display:inline-block;background:var(--green);color:white;
+padding:10px 17px;border:0;border-radius:9px;
+font-weight:800;cursor:pointer;transition:.2s;
+}
+.btn:hover{background:#2db653;transform:translateY(-2px)}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-main>section{display:none;padding:55px 0}
-main>section.active-page{display:block}
-main>section.hero.active-page{display:block;padding:0}
-.hero{min-height:430px;display:flex;align-items:center;background:linear-gradient(90deg,#06130bea,#06130b99),repeating-linear-gradient(135deg,#12351d 0 2px,#0b2113 2px 18px)}
-.hero-content{max-width:700px;padding:65px 0}
+
+/* إظهار صفحة واحدة فقط */
+main>section{display:none!important;padding:55px 0}
+main>section.active-page{display:block!important}
+main>section.hero{padding:0}
+
+/* الرئيسية */
+.hero{
+background:
+linear-gradient(90deg,#06130bea,#06130b99),
+repeating-linear-gradient(135deg,#12351d 0 2px,#0b2113 2px 18px);
+}
+.hero-content{
+max-width:700px;padding:75px 0;min-height:400px;
+display:flex;flex-direction:column;justify-content:center;
+}
 .eyebrow{color:var(--gold);font-weight:800;font-size:13px}
 .hero h2{font-size:clamp(30px,5vw,49px);line-height:1.5;margin:12px 0}
 .hero h2 span{color:var(--light)}
 .hero p,.muted{color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* العناوين والأقسام */
 .heading{text-align:center;margin-bottom:28px}
 .heading h2{font-size:27px;margin:5px}
 .heading p{font-size:13px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tile,.product{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.tile,.product{
+background:var(--surface);border:1px solid var(--line);
+border-radius:15px;overflow:hidden;transition:.2s;
+}
 .tile{padding:22px;text-align:center;cursor:pointer}
 .tile:hover,.product:hover{border-color:var(--green);transform:translateY(-3px)}
 .tile .emoji{font-size:39px}
 .tile h3{font-size:17px;margin:5px}
 .tile p{font-size:12px;color:var(--muted)}
+
+/* المنتجات */
 .products-section,.gallery-section{background:#0a160e}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.search{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);padding:11px 14px;border-radius:9px;color:white;outline:none}
-.product-photo{height:180px;background:linear-gradient(135deg,#173d22,#102619);display:grid;place-items:center;overflow:hidden}
+.search{
+flex:1;min-width:200px;background:var(--surface);
+border:1px solid var(--line);padding:11px 14px;
+border-radius:9px;color:white;outline:none;
+}
+.search:focus{border-color:var(--green)}
+.product-photo{
+height:180px;background:linear-gradient(135deg,#173d22,#102619);
+display:grid;place-items:center;overflow:hidden;
+}
 .product-photo img{width:100%;height:100%;object-fit:cover}
 .product-photo .emoji{font-size:65px}
 .product-body{padding:15px}
 .tag{font-size:11px;color:var(--gold);font-weight:800}
 .product h3{font-size:18px;margin:5px 0}
 .product p{font-size:12px;color:var(--muted);min-height:42px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;flex-wrap:wrap}
+.product-bottom{
+display:flex;align-items:center;justify-content:space-between;
+gap:8px;margin-top:13px;flex-wrap:wrap;
+}
 .price{color:var(--light);font-size:13px;font-weight:800}
-.back-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.back-btn{background:var(--surface2);border:1px solid var(--line);color:white;padding:8px 15px;border-radius:9px;cursor:pointer}
+.back-row{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;margin-bottom:20px;flex-wrap:wrap;
+}
+.back-btn{
+background:var(--surface2);border:1px solid var(--line);
+color:white;padding:8px 15px;border-radius:9px;cursor:pointer;
+}
 .breadcrumb{font-size:12px;color:var(--muted)}
+.empty{display:none;text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
+
+/* تفاصيل المنتج */
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
-.detail-photo{height:340px;border-radius:15px;overflow:hidden;background:var(--surface2);display:grid;place-items:center}
+.detail-photo{
+height:340px;border-radius:15px;overflow:hidden;
+background:var(--surface2);display:grid;place-items:center;
+}
 .detail-photo img{width:100%;height:100%;object-fit:cover}
 .detail-photo .emoji{font-size:100px}
-.detail-info{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px}
+.detail-info{
+background:var(--surface);border:1px solid var(--line);
+border-radius:15px;padding:22px;
+}
 .detail-info h2{font-size:25px;margin:5px 0 12px}
 .detail-info p{color:var(--muted);white-space:pre-line}
 .detail-price{font-size:22px;color:var(--light);font-weight:900;margin:18px 0}
 .detail-info .btn{margin-top:12px}
+
+/* الخدمات */
 .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.service-card{background:var(--surface);padding:22px;border:1px solid var(--line);border-radius:14px}
+.service-card{
+background:var(--surface);padding:22px;
+border:1px solid var(--line);border-radius:14px;
+}
 .service-card h3{margin-bottom:5px}
+.service-card p{color:var(--muted)}
+
+/* معرض الأعمال */
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery-placeholder{min-height:150px;border:1px dashed #806d3b;border-radius:12px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:10px}
+.gallery-placeholder{
+min-height:150px;border:1px dashed #806d3b;
+border-radius:12px;display:grid;place-items:center;
+color:var(--muted);text-align:center;padding:10px;
+}
+
+/* من نحن */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.about-art{min-height:250px;display:grid;place-items:center;background:var(--surface2);border-radius:15px;font-size:80px}
+.about-art{
+min-height:250px;display:grid;place-items:center;
+background:var(--surface2);border-radius:15px;font-size:80px;
+}
 .about-copy p{color:var(--muted);margin:10px 0}
-.contact-box{background:linear-gradient(135deg,#142d1b,#0e1c13);border:1px solid #806d3b;border-radius:17px;padding:30px;text-align:center}
+
+/* التواصل */
+.contact-box{
+background:linear-gradient(135deg,#142d1b,#0e1c13);
+border:1px solid #806d3b;border-radius:17px;
+padding:30px;text-align:center;
+}
 .contact-box p{color:var(--muted);margin:8px}
 .address{color:var(--gold);margin:15px}
-footer{background:#040a06;border-top:1px solid var(--line);padding:25px 0}
-.marketing{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:16px;color:var(--muted);font-size:12px}
-.marketing a{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 13px;border-radius:8px;margin-top:8px}
-.empty{display:none;text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
 
-/* أقسام الصفحة الرئيسية الجديدة */
+/* العروض ومعرض الأعمال بالرئيسية */
 .home-panels{background:#07110c;padding:35px 0 10px}
 .home-panel{margin-bottom:38px}
 .home-panel-title{text-align:center;margin-bottom:20px}
 .home-panel-title h2{font-size:25px;color:var(--gold);margin:5px}
 .home-panel-title p{font-size:13px;color:var(--muted)}
-.offer-empty{background:var(--surface);border:1px dashed #806d3b;border-radius:14px;padding:25px;text-align:center;color:var(--muted)}
+.offer-empty{
+background:var(--surface);border:1px dashed #806d3b;
+border-radius:14px;padding:25px;text-align:center;color:var(--muted);
+}
 .home-work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.home-work-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.home-work-card{
+background:var(--surface);border:1px solid var(--line);
+border-radius:14px;padding:18px;
+}
 .home-work-card h3{color:var(--light);margin-bottom:8px}
 .home-work-card p{color:var(--muted);font-size:13px}
 .home-work-images{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.home-work-image{min-height:115px;background:var(--surface2);border:1px dashed #806d3b;border-radius:9px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:8px}
+.home-work-image{
+min-height:115px;background:var(--surface2);
+border:1px dashed #806d3b;border-radius:9px;
+display:grid;place-items:center;text-align:center;
+color:var(--muted);font-size:12px;padding:8px;
+}
 
+/* الفوتر */
+footer{background:#040a06;border-top:1px solid var(--line);padding:25px 0}
+.footer-row{
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap;
+}
+.footer-row .logo-icon{width:48px;height:48px;font-size:26px;border-radius:13px}
+.footer-row .brand-info h1{font-size:17px}
+.marketing{
+text-align:center;border-top:1px solid var(--line);
+margin-top:20px;padding-top:16px;color:var(--muted);font-size:12px;
+}
+.marketing a{
+display:inline-block;border:1px solid var(--gold);
+color:var(--gold);padding:6px 13px;border-radius:8px;margin-top:8px;
+}
+
+/* الموبايل */
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(2,1fr)}
-.nav-links{width:100%;justify-content:space-between}
 .detail{grid-template-columns:1fr}
+.header-main{align-items:flex-start}
+.brand-info h1{font-size:20px}
+.nav-links{gap:15px}
 }
 @media(max-width:550px){
 main>section{padding:40px 0}
+main>section.hero{padding:0}
 .grid,.service-grid,.about-grid{grid-template-columns:1fr}
 .gallery-grid{grid-template-columns:repeat(2,1fr)}
 .home-work-grid{grid-template-columns:1fr}
-.topbar .container{justify-content:center;text-align:center}
-.nav{justify-content:center}
-.nav-links{gap:9px;font-size:11px}
-.hero{min-height:390px}
+.header-main{flex-direction:column;align-items:stretch}
+.brand{justify-content:flex-start}
+.logo-icon{width:55px;height:55px;font-size:30px}
+.brand-info h1{font-size:19px}
+.brand-info .brand-address{font-size:11px}
+.brand-info .brand-description{font-size:10px}
+.header-contact{width:100%}
+.header-contact .btn{display:block;text-align:center}
+.nav{padding:10px 0}
+.nav-links{gap:9px 15px;font-size:11px}
+.hero-content{min-height:360px;padding:50px 0}
 .detail-photo{height:240px}
+.footer-row{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-<div class="container">
-<span>📍 دكرنس – المنصورة – الدقهلية</span>
-<span>🌱 النجيل الصناعي ومستلزمات وتجهيزات الملاعب</span>
-</div>
-</div>
-
 <header>
-<div class="container nav">
-<a class="logo" href="#home">
+<div class="container header-main">
+<a class="brand" href="#home">
 <div class="logo-icon">🌱</div>
-<div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div>
+<div class="brand-info">
+<h1>شركة الهدى</h1>
+<div class="brand-subtitle">لتجارة النجيل الصناعي</div>
+<div class="brand-address">📍 دكرنس – المنصورة – الدقهلية</div>
+<div class="brand-description">النجيل الصناعي ومستلزمات وتجهيزات الملاعب</div>
+</div>
 </a>
 
+<div class="header-contact">
+<a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">💬 واتساب الشركة</a>
+</div>
+</div>
+
+<div class="nav">
+<div class="container">
 <nav class="nav-links">
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
@@ -154,16 +300,14 @@ main>section{padding:40px 0}
 <a href="#about">من نحن</a>
 <a href="#contact">تواصل معنا</a>
 </nav>
-
-<a class="btn" href="https://wa.me/201099982670" target="_blank" rel="noopener">واتساب الشركة</a>
+</div>
 </div>
 </header>
 
 <main>
 
-<!-- الصفحة الرئيسية -->
+<!-- الرئيسية -->
 <section class="hero active-page" id="home">
-
 <div class="container">
 <div class="hero-content">
 <div class="eyebrow">الجودة والثقة في تجهيز الملاعب</div>
@@ -179,7 +323,6 @@ main>section{padding:40px 0}
 </div>
 </div>
 
-<!-- العروض ومعرض الأعمال داخل الرئيسية -->
 <div class="home-panels">
 <div class="container">
 
@@ -202,7 +345,6 @@ main>section{padding:40px 0}
 </div>
 
 <div class="home-work-grid">
-
 <div class="home-work-card">
 <h3>🏟️ تنفيذ ملاعب جديدة</h3>
 <p>صور الملاعب بعد انتهاء أعمال التنفيذ.</p>
@@ -220,7 +362,6 @@ main>section{padding:40px 0}
 <div class="home-work-image">📷 بعد التجديد</div>
 </div>
 </div>
-
 </div>
 </div>
 
@@ -240,7 +381,7 @@ main>section{padding:40px 0}
 </div>
 </section>
 
-<!-- عرض المنتجات -->
+<!-- المنتجات -->
 <section class="products-section" id="browse">
 <div class="container">
 <div class="back-row">
@@ -291,11 +432,11 @@ main>section{padding:40px 0}
 <div class="service-grid">
 <div class="service-card">
 <h3>🛠️ تركيب النجيلة</h3>
-<p class="muted">خدمة تركيب النجيل الصناعي.</p>
+<p>خدمة تركيب النجيل الصناعي.</p>
 </div>
 <div class="service-card">
 <h3>♻️ صيانة النجيلة</h3>
-<p class="muted">خدمات صيانة النجيل الصناعي.</p>
+<p>خدمات صيانة النجيل الصناعي.</p>
 </div>
 </div>
 <div style="text-align:center;margin-top:22px">
@@ -304,7 +445,7 @@ main>section{padding:40px 0}
 </div>
 </section>
 
-<!-- صفحة معرض الأعمال -->
+<!-- معرض الأعمال -->
 <section class="gallery-section" id="gallery">
 <div class="container">
 <div class="heading">
@@ -352,13 +493,17 @@ main>section{padding:40px 0}
 <footer>
 <div class="container">
 <div class="footer-row">
-<div class="logo">
+<div class="brand">
 <div class="logo-icon">🌱</div>
-<div><h1>شركة الهدى</h1><small>لتجارة النجيل الصناعي</small></div>
+<div class="brand-info">
+<h1>شركة الهدى</h1>
+<div class="brand-subtitle">لتجارة النجيل الصناعي</div>
+</div>
 </div>
 <p class="muted">📍 دكرنس – المنصورة – الدقهلية</p>
 <p class="muted">تحت إدارة أبو كنزى</p>
 </div>
+
 <div class="marketing">
 تصميم وتنفيذ المواقع الإلكترونية بواسطة إبراهيم عطا<br>
 <a href="https://wa.me/201556732851" target="_blank" rel="noopener">أنشئ موقعك الخاص</a>
@@ -413,88 +558,107 @@ const products=[
 {id:10,sub:"lights",name:"الكشافات",category:"تجهيزات الملعب",icon:"💡",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"}
 ];
 
-const pages=[...document.querySelectorAll("main>section")];
+/* التنقل */
+const pages=Array.from(document.querySelectorAll("main>section"));
 let historyStack=[];
 let currentSub="";
 let currentItems=[];
 let currentTitle="";
 
 function show(id){
-pages.forEach(p=>p.classList.toggle("active-page",p.id===id));
+const target=pages.find(page=>page.id===id);
+if(!target)return;
+
+pages.forEach(page=>{
+page.classList.toggle("active-page",page===target);
+});
+
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function go(id){
-const current=document.querySelector("main>section.active-page")?.id||"home";
-historyStack.push({type:"page",id:current});
+const current=document.querySelector("main>section.active-page");
+if(current&&current.id!==id){
+historyStack.push({type:"page",id:current.id});
+}
 show(id);
 }
 
 function goBack(){
 const prev=historyStack.pop();
+
 if(!prev){
 show("categories");
 return;
 }
+
 if(prev.type==="subcategories"){
 renderSubcategories(prev.categoryId);
 return;
 }
+
 if(prev.type==="productList"){
 renderProductsForSub(prev.subId,prev.catName,prev.subName);
 return;
 }
+
 if(prev.type==="page"){
 show(prev.id);
 }
 }
 
+/* الأقسام الرئيسية */
 function renderCategories(){
 const grid=document.getElementById("categoryGrid");
-grid.innerHTML=catalog.map(c=>`
-<div class="tile" onclick="openCategory('${c.id}')">
-<div class="emoji">${c.icon}</div>
-<h3>${c.name}</h3>
-<p>${c.description}</p>
-</div>`).join("");
+
+grid.innerHTML=catalog.map(category=>`
+<div class="tile" onclick="openCategory('${category.id}')">
+<div class="emoji">${category.icon}</div>
+<h3>${category.name}</h3>
+<p>${category.description}</p>
+</div>
+`).join("");
 }
 
 function openCategory(id){
-const cat=catalog.find(c=>c.id===id);
-if(!cat)return;
+const category=catalog.find(item=>item.id===id);
+if(!category)return;
+
 historyStack.push({type:"page",id:"categories"});
 renderSubcategories(id);
 }
 
 function renderSubcategories(id){
-const cat=catalog.find(c=>c.id===id);
-if(!cat)return;
+const category=catalog.find(item=>item.id===id);
+if(!category)return;
 
-currentItems=cat.subs;
-currentTitle=cat.name;
+currentItems=category.subs;
+currentTitle=category.name;
 currentSub="";
 
-document.getElementById("browseTitle").textContent=cat.name;
+document.getElementById("browseTitle").textContent=category.name;
 document.getElementById("browseDescription").textContent="اختار النوع لعرض المنتجات المتاحة.";
-document.getElementById("crumb").textContent="الأقسام / "+cat.name;
+document.getElementById("crumb").textContent="الأقسام / "+category.name;
 document.getElementById("searchInput").value="";
 
-document.getElementById("browseGrid").innerHTML=cat.subs.map(s=>`
-<div class="tile" onclick="openSub('${s.id}','${cat.name}','${s.name}')">
-<div class="emoji">${s.icon}</div>
-<h3>${s.name}</h3>
+document.getElementById("browseGrid").innerHTML=category.subs.map(sub=>`
+<div class="tile" onclick="openSub('${sub.id}','${category.name}','${sub.name}')">
+<div class="emoji">${sub.icon}</div>
+<h3>${sub.name}</h3>
 <p>اضغط لعرض الأنواع والتفاصيل</p>
-</div>`).join("");
+</div>
+`).join("");
 
 document.getElementById("browseEmpty").style.display="none";
 show("browse");
 }
 
+/* التصنيفات الفرعية */
 function openSub(subId,catName,subName){
-const cat=catalog.find(c=>c.name===catName);
-if(!cat)return;
+const category=catalog.find(item=>item.name===catName);
+if(!category)return;
 
-historyStack.push({type:"subcategories",categoryId:cat.id});
+historyStack.push({type:"subcategories",categoryId:category.id});
 renderProductsForSub(subId,catName,subName);
 }
 
@@ -502,7 +666,7 @@ function renderProductsForSub(subId,catName,subName){
 currentSub=subId;
 currentTitle=subName;
 
-const list=products.filter(p=>p.sub===subId);
+const list=products.filter(item=>item.sub===subId);
 
 document.getElementById("browseTitle").textContent=subName;
 document.getElementById("browseDescription").textContent="اختار المنتج لعرض الصور والتفاصيل والسعر والتواصل.";
@@ -513,76 +677,86 @@ renderProductList(list);
 show("browse");
 }
 
+/* المنتجات */
 function renderProductList(list){
 const grid=document.getElementById("browseGrid");
 currentItems=list;
 
-grid.innerHTML=list.map(p=>`
+grid.innerHTML=list.map(product=>`
 <article class="product">
-<div class="product-photo"><span class="emoji">${p.icon||"🌱"}</span></div>
+<div class="product-photo">
+<span class="emoji">${product.icon||"🌱"}</span>
+</div>
 <div class="product-body">
-<span class="tag">${p.category}</span>
-<h3>${p.name}</h3>
-<p>${p.description}</p>
+<span class="tag">${product.category}</span>
+<h3>${product.name}</h3>
+<p>${product.description}</p>
 <div class="product-bottom">
-<span class="price">${p.price}</span>
-<button class="btn" onclick="openProduct(${p.id})">عرض التفاصيل</button>
+<span class="price">${product.price}</span>
+<button class="btn" onclick="openProduct(${product.id})">عرض التفاصيل</button>
 </div>
 </div>
-</article>`).join("");
+</article>
+`).join("");
 
 document.getElementById("browseEmpty").style.display=list.length?"none":"block";
 }
 
+/* تفاصيل المنتج */
 function openProduct(id){
-const p=products.find(x=>x.id===id);
-if(!p)return;
+const product=products.find(item=>item.id===id);
+if(!product)return;
 
 historyStack.push({
 type:"productList",
 subId:currentSub,
-catName:p.category,
+catName:product.category,
 subName:currentTitle
 });
 
-document.getElementById("detailPhoto").innerHTML=`<span class="emoji">${p.icon||"🌱"}</span>`;
-document.getElementById("detailCategory").textContent=p.category;
-document.getElementById("detailName").textContent=p.name;
-document.getElementById("detailDescription").textContent=p.description;
-document.getElementById("detailPrice").textContent=p.price;
-document.getElementById("detailCrumb").textContent=p.category+" / "+p.name;
+document.getElementById("detailPhoto").innerHTML=
+`<span class="emoji">${product.icon||"🌱"}</span>`;
 
-const msg="السلام عليكم، أريد الاستفسار عن: "+p.name+" من شركة الهدى لتجارة النجيل الصناعي.";
-document.getElementById("detailWhatsApp").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+document.getElementById("detailCategory").textContent=product.category;
+document.getElementById("detailName").textContent=product.name;
+document.getElementById("detailDescription").textContent=product.description;
+document.getElementById("detailPrice").textContent=product.price;
+document.getElementById("detailCrumb").textContent=product.category+" / "+product.name;
+
+const message="السلام عليكم، أريد الاستفسار عن: "+product.name+" من شركة الهدى لتجارة النجيل الصناعي.";
+
+document.getElementById("detailWhatsApp").href=
+"https://wa.me/"+WA+"?text="+encodeURIComponent(message);
 
 show("productDetail");
 }
 
+/* البحث */
 document.getElementById("searchInput").addEventListener("input",function(){
-const q=this.value.trim().toLowerCase();
+const query=this.value.trim().toLowerCase();
 if(!currentSub)return;
 
-const list=products.filter(p=>
-p.sub===currentSub&&
-(p.name+" "+p.description).toLowerCase().includes(q)
+const list=products.filter(product=>
+product.sub===currentSub&&
+(product.name+" "+product.description).toLowerCase().includes(query)
 );
+
 renderProductList(list);
 });
 
+/* تشغيل الأقسام */
 renderCategories();
 
-document.addEventListener("click",function(e){
-const a=e.target.closest('a[href^="#"]');
-if(!a)return;
+/* روابط القائمة والشعار */
+document.addEventListener("click",function(event){
+const link=event.target.closest('a[href^="#"]');
+if(!link)return;
 
-const id=a.getAttribute("href").slice(1);
-if(!pages.some(p=>p.id===id))return;
+const id=link.getAttribute("href").slice(1);
+if(!pages.some(page=>page.id===id))return;
 
-e.preventDefault();
-
-const current=document.querySelector("main>section.active-page")?.id||"home";
-historyStack.push({type:"page",id:current});
-show(id);
+event.preventDefault();
+go(id);
 });
 </script>
 
