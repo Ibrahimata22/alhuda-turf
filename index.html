@@ -177,6 +177,55 @@ background:var(--surface2);border-radius:15px;font-size:80px;
 }
 .about-copy p{color:var(--muted);margin:10px 0}
 
+/* حاسبة تكلفة الملعب */
+.calculator-box{
+max-width:760px;
+margin:auto;
+background:var(--surface);
+border:1px solid var(--line);
+border-radius:16px;
+padding:24px;
+}
+.calc-fields{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+.calc-field label{
+display:block;
+color:var(--muted);
+font-size:13px;
+margin-bottom:6px;
+}
+.calc-field input{
+width:100%;
+background:#07110c;
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px;
+color:white;
+outline:none;
+}
+.calc-field input:focus{border-color:var(--green)}
+.calc-result{
+margin-top:18px;
+padding:18px;
+background:var(--surface2);
+border-radius:12px;
+text-align:center;
+}
+.calc-result strong{
+display:block;
+color:var(--light);
+font-size:25px;
+margin:4px;
+}
+.calc-note{
+font-size:12px;
+color:var(--muted);
+margin-top:8px;
+}
+
 .contact-box{
 background:linear-gradient(135deg,#142d1b,#0e1c13);
 border:1px solid #806d3b;border-radius:17px;
@@ -249,6 +298,7 @@ main>section.hero{padding:0}
 .hero-content{min-height:360px;padding:50px 0}
 .detail-photo{height:240px}
 .footer-row{flex-direction:column;align-items:flex-start}
+.calc-fields{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -274,6 +324,7 @@ main>section.hero{padding:0}
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
 <a href="#services">التركيب والصيانة</a>
+<a href="#calculator">حاسبة تكلفة الملعب</a>
 <a href="#gallery">معرض الأعمال</a>
 <a href="#about">من نحن</a>
 <a href="#contact">تواصل معنا</a>
@@ -395,6 +446,40 @@ main>section.hero{padding:0}
 </div>
 </section>
 
+<!-- حاسبة تكلفة الملعب -->
+<section id="calculator">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">احسب احتياج ملعبك</div>
+<h2>حاسبة تكلفة الملعب</h2>
+<p>أدخل طول وعرض الملعب بالمتر لمعرفة المساحة والتكلفة التقديرية.</p>
+</div>
+
+<div class="calculator-box">
+<div class="calc-fields">
+<div class="calc-field">
+<label for="fieldLength">طول الملعب بالمتر</label>
+<input id="fieldLength" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثال: 40">
+</div>
+
+<div class="calc-field">
+<label for="fieldWidth">عرض الملعب بالمتر</label>
+<input id="fieldWidth" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثال: 20">
+</div>
+</div>
+
+<div class="calc-result" aria-live="polite">
+<div>المساحة الإجمالية</div>
+<strong id="fieldArea">— متر مربع</strong>
+<div id="fieldCost">أدخل الطول والعرض لحساب المساحة.</div>
+<div class="calc-note">
+التكلفة تقديرية وتحسب على أساس سعر متر النجيل فقط، ولا تشمل أي مستلزمات أو أعمال إضافية.
+</div>
+</div>
+</div>
+</div>
+</section>
+
 <section id="services">
 <div class="container">
 <div class="heading">
@@ -484,6 +569,23 @@ main>section.hero{padding:0}
 <script>
 const WA="201099982670";
 
+// سعر المتر المربع بالجنيه المصري.
+// يظل null إلى أن تحدد الإدارة السعر من لوحة الإدارة مستقبلًا.
+const SITE_SETTINGS={turfPricePerSqm:null};
+
+// دالة آمنة لعرض النصوص.
+function escapeHtml(value){
+return String(value).replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+});
+}
+
 const catalog=[
 {
 id:"turf",name:"النجيلة",icon:"🌱",
@@ -515,17 +617,19 @@ subs:[
 }
 ];
 
+// المنتجات بدون أسعار افتراضية.
+// يمكن إضافة خاصية price لكل منتج لاحقًا من لوحة الإدارة.
 const products=[
-{id:1,sub:"new",name:"نجيلة جديدة",category:"النجيلة",icon:"🌱",description:"تواصل مع الشركة لمعرفة الأنواع والمواصفات المتاحة.",price:"السعر عند الاستفسار"},
-{id:2,sub:"used",name:"نجيلة مستعملة",category:"النجيلة",icon:"🌿",description:"تواصل مع الشركة لمعرفة الحالة والتفاصيل المتاحة.",price:"السعر عند الاستفسار"},
-{id:3,sub:"replace",name:"تغيير النجيل المستعمل بالجديد",category:"النجيلة",icon:"🔄",description:"تواصل مع الشركة لمعرفة تفاصيل الخدمة.",price:"التفاصيل عند الاستفسار"},
-{id:4,sub:"rubber",name:"الربر",category:"مستلزمات النجيلة",icon:"⚫",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
-{id:5,sub:"tape",name:"التيب",category:"مستلزمات النجيلة",icon:"🧵",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
-{id:6,sub:"glue",name:"اللزق",category:"مستلزمات النجيلة",icon:"🧴",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
-{id:7,sub:"silica",name:"السليكا",category:"مستلزمات النجيلة",icon:"🏖️",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
-{id:8,sub:"sand",name:"الرمل الحلواني",category:"مستلزمات النجيلة",icon:"⏳",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"},
-{id:9,sub:"net",name:"الشبك المحيط بالملعب",category:"تجهيزات الملعب",icon:"🥅",description:"تواصل مع الشركة لمعرفة التفاصيل والمقاسات.",price:"السعر عند الاستفسار"},
-{id:10,sub:"lights",name:"الكشافات",category:"تجهيزات الملعب",icon:"💡",description:"تواصل مع الشركة لمعرفة التفاصيل.",price:"السعر عند الاستفسار"}
+{id:1,sub:"new",name:"نجيلة جديدة",category:"النجيلة",icon:"🌱",description:"تواصل مع الشركة لمعرفة الأنواع والمواصفات المتاحة."},
+{id:2,sub:"used",name:"نجيلة مستعملة",category:"النجيلة",icon:"🌿",description:"تواصل مع الشركة لمعرفة الحالة والتفاصيل المتاحة."},
+{id:3,sub:"replace",name:"تغيير النجيل المستعمل بالجديد",category:"النجيلة",icon:"🔄",description:"تواصل مع الشركة لمعرفة تفاصيل الخدمة."},
+{id:4,sub:"rubber",name:"الربر",category:"مستلزمات النجيلة",icon:"⚫",description:"تواصل مع الشركة لمعرفة التفاصيل."},
+{id:5,sub:"tape",name:"التيب",category:"مستلزمات النجيلة",icon:"🧵",description:"تواصل مع الشركة لمعرفة التفاصيل."},
+{id:6,sub:"glue",name:"اللزق",category:"مستلزمات النجيلة",icon:"🧴",description:"تواصل مع الشركة لمعرفة التفاصيل."},
+{id:7,sub:"silica",name:"السليكا",category:"مستلزمات النجيلة",icon:"🏖️",description:"تواصل مع الشركة لمعرفة التفاصيل."},
+{id:8,sub:"sand",name:"الرمل الحلواني",category:"مستلزمات النجيلة",icon:"⏳",description:"تواصل مع الشركة لمعرفة التفاصيل."},
+{id:9,sub:"net",name:"الشبك المحيط بالملعب",category:"تجهيزات الملعب",icon:"🥅",description:"تواصل مع الشركة لمعرفة التفاصيل والمقاسات."},
+{id:10,sub:"lights",name:"الكشافات",category:"تجهيزات الملعب",icon:"💡",description:"تواصل مع الشركة لمعرفة التفاصيل."}
 ];
 
 const pages=Array.from(document.querySelectorAll("main>section"));
@@ -575,6 +679,58 @@ if(prev.type==="page"){
 show(prev.id);
 }
 }
+
+// حاسبة المساحة والتكلفة.
+function calculateField(){
+const lengthInput=document.getElementById("fieldLength");
+const widthInput=document.getElementById("fieldWidth");
+const areaOutput=document.getElementById("fieldArea");
+const costOutput=document.getElementById("fieldCost");
+
+const length=Number(lengthInput.value);
+const width=Number(widthInput.value);
+
+if(
+!lengthInput.value||
+!widthInput.value||
+!Number.isFinite(length)||
+!Number.isFinite(width)||
+length<=0||
+width<=0
+){
+areaOutput.textContent="— متر مربع";
+costOutput.textContent="أدخل طولًا وعرضًا صحيحين أكبر من صفر.";
+return;
+}
+
+const area=length*width;
+
+areaOutput.textContent=
+area.toLocaleString("ar-EG",{maximumFractionDigits:2})+
+" متر مربع";
+
+const price=SITE_SETTINGS.turfPricePerSqm;
+
+if(
+price===null||
+price===undefined||
+price===""||
+!Number.isFinite(Number(price))||
+Number(price)<0
+){
+costOutput.textContent="سعر متر النجيل لم يتم تحديده بعد.";
+}else{
+const total=area*Number(price);
+
+costOutput.textContent=
+"التكلفة التقديرية: "+
+total.toLocaleString("ar-EG",{maximumFractionDigits:2})+
+" جنيه مصري";
+}
+}
+
+document.getElementById("fieldLength").addEventListener("input",calculateField);
+document.getElementById("fieldWidth").addEventListener("input",calculateField);
 
 function renderCategories(){
 const grid=document.getElementById("categoryGrid");
@@ -658,14 +814,21 @@ grid.innerHTML=list.map(product=>`
 <h3>${product.name}</h3>
 <p>${product.description}</p>
 <div class="product-bottom">
-<span class="price">${product.price}</span>
+${
+product.price!==undefined&&
+product.price!==null&&
+String(product.price).trim()!==""
+?`<span class="price">${escapeHtml(String(product.price))}</span>`
+:""
+}
 <button class="btn" onclick="openProduct(${product.id})">عرض التفاصيل</button>
 </div>
 </div>
 </article>
 `).join("");
 
-document.getElementById("browseEmpty").style.display=list.length?"none":"block";
+document.getElementById("browseEmpty").style.display=
+list.length?"none":"block";
 }
 
 function openProduct(id){
@@ -685,10 +848,26 @@ document.getElementById("detailPhoto").innerHTML=
 document.getElementById("detailCategory").textContent=product.category;
 document.getElementById("detailName").textContent=product.name;
 document.getElementById("detailDescription").textContent=product.description;
-document.getElementById("detailPrice").textContent=product.price;
-document.getElementById("detailCrumb").textContent=product.category+" / "+product.name;
 
-const message="السلام عليكم، أريد الاستفسار عن: "+product.name+" من شركة الهدى لتجارة النجيل الصناعي.";
+const detailPrice=document.getElementById("detailPrice");
+
+detailPrice.textContent=
+product.price!==undefined&&
+product.price!==null&&
+String(product.price).trim()!==""
+?product.price
+:"";
+
+detailPrice.style.display=
+detailPrice.textContent?"block":"none";
+
+document.getElementById("detailCrumb").textContent=
+product.category+" / "+product.name;
+
+const message=
+"السلام عليكم، أريد الاستفسار عن: "+
+product.name+
+" من شركة الهدى لتجارة النجيل الصناعي.";
 
 document.getElementById("detailWhatsApp").href=
 "https://wa.me/"+WA+"?text="+encodeURIComponent(message);
