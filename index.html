@@ -126,20 +126,56 @@ main>section{display:none!important;padding:76px 0}
 main>section.active-page{display:block!important}
 main>section.hero{padding:0}
 
-/* تصميم الواجهة رقم 4 - ملعب ليلي وأخضر نيون */
+/* ===== تصميم الواجهة رقم 4 - ملعب ليلي ===== */
 .hero{
 position:relative;
 overflow:hidden;
-background:
-radial-gradient(ellipse at 50% 110%,rgba(26,213,76,.2),transparent 48%),
-radial-gradient(ellipse at 85% 25%,rgba(44,255,105,.13),transparent 35%),
-linear-gradient(115deg,#020805 4%,#07180d 56%,#020805 100%)
+background:#020805
+}
+.hero-stadium-bg{
+position:absolute;
+inset:0;
+z-index:0;
+background:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1920&q=80') center/cover no-repeat;
+opacity:.55
+}
+.hero-stadium-bg:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(115deg,rgba(2,8,5,.92) 0%,rgba(7,24,13,.78) 50%,rgba(2,8,5,.55) 100%)
+}
+.hero-light-beams{
+position:absolute;
+inset:0;
+z-index:1;
+pointer-events:none;
+overflow:hidden
+}
+.hero-light-beams i{
+position:absolute;
+top:-60px;
+width:2px;
+height:280px;
+background:linear-gradient(to bottom,rgba(109,255,145,.55),transparent);
+transform-origin:top center;
+animation:beamFloat 3.5s ease-in-out infinite
+}
+.hero-light-beams i:nth-child(1){left:18%;transform:rotate(-18deg);animation-delay:0s}
+.hero-light-beams i:nth-child(2){left:32%;transform:rotate(-8deg);animation-delay:.6s}
+.hero-light-beams i:nth-child(3){left:50%;transform:rotate(0deg);animation-delay:1.2s}
+.hero-light-beams i:nth-child(4){left:68%;transform:rotate(8deg);animation-delay:1.8s}
+.hero-light-beams i:nth-child(5){left:82%;transform:rotate(18deg);animation-delay:2.4s}
+@keyframes beamFloat{
+0%,100%{opacity:.35;height:240px}
+50%{opacity:.85;height:340px}
 }
 .hero:before{
 content:"";
 position:absolute;
 inset:0;
-opacity:.13;
+z-index:1;
+opacity:.08;
 pointer-events:none;
 background-image:
 linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
@@ -150,6 +186,7 @@ background-size:55px 55px
 content:"";
 position:absolute;
 inset:0;
+z-index:1;
 pointer-events:none;
 opacity:.17;
 background:
@@ -159,7 +196,7 @@ filter:blur(22px)
 }
 .hero-layout{
 position:relative;
-z-index:1;
+z-index:2;
 min-height:570px;
 display:grid;
 grid-template-columns:1.05fr .95fr;
@@ -197,12 +234,12 @@ margin:12px 0 18px;
 font-weight:900
 }
 .hero h2 span{
-color:var(--light);
-text-shadow:0 0 30px rgba(74,255,120,.28)
+color:var(--gold);
+text-shadow:0 0 30px rgba(215,182,107,.35)
 }
 .hero p{max-width:550px;font-size:15px;line-height:2.1;color:#c1cec3}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.actions .btn{min-width:155px}
+.actions .btn{min-width:155px;border-radius:30px}
 .hero-proof{display:flex;align-items:center;gap:22px;margin-top:35px}
 .hero-proof div{display:flex;flex-direction:column}
 .hero-proof strong{font-size:13px;color:#f3f8f3}
@@ -289,7 +326,6 @@ border:2px solid rgba(255,255,255,.75)
 .pitch-goal-right{right:-1px;border-right:0}
 .pitch-goal-left{left:-1px;border-left:0}
 
-/* صورة اللاعب المتحركة */
 .player-animation{
 position:absolute;
 z-index:4;
@@ -322,9 +358,74 @@ box-shadow:0 12px 30px rgba(0,0,0,.35)
 .leaf-one{top:15%;left:12%}
 .leaf-two{bottom:12%;right:10%;font-size:35px}
 
+/* ===== الـ 4 كروت السفلية (مطابقة للصورة 4) ===== */
+.hero-cards{
+position:relative;
+z-index:2;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+padding:0 0 40px
+}
+.hero-card{
+position:relative;
+border-radius:16px;
+overflow:hidden;
+height:170px;
+cursor:pointer;
+transition:.25s;
+border:1px solid rgba(109,255,145,.18);
+box-shadow:0 12px 30px rgba(0,0,0,.3)
+}
+.hero-card:hover{
+transform:translateY(-5px);
+box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 20px rgba(60,255,110,.1)
+}
+.hero-card img{
+width:100%;height:100%;
+object-fit:cover;
+display:block
+}
+.hero-card-label{
+position:absolute;
+bottom:0;right:0;left:0;
+padding:14px;
+background:linear-gradient(transparent,rgba(0,0,0,.92));
+text-align:center;
+font-size:15px;
+font-weight:800;
+color:#fff
+}
+.hero-card-gold{
+background:linear-gradient(135deg,#d4a843,#f0c060,#d4a843);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+border:1px solid rgba(255,255,255,.25)
+}
+.hero-card-gold .gift{
+width:52px;height:52px;
+background:rgba(0,0,0,.18);
+border-radius:50%;
+display:grid;place-items:center;
+font-size:24px;
+margin-bottom:10px
+}
+.hero-card-gold strong{
+font-size:16px;
+font-weight:900;
+color:#1a1a1a;
+line-height:1.4
+}
+
 .hero-bottom-line{
 border-top:1px solid rgba(109,255,145,.12);
-background:rgba(0,0,0,.3)
+background:rgba(0,0,0,.3);
+position:relative;
+z-index:2
 }
 .hero-bottom-line .container{
 display:flex;
@@ -531,7 +632,7 @@ text-align:center
 }
 .calc-result strong{display:block;color:var(--light);font-size:30px;margin:4px}
 .calc-note{font-size:12px;color:var(--muted);margin-top:8px}
-.home-panels{padding:58px 0 15px;background:linear-gradient(180deg,rgba(5,14,8,.2),#030a05)}
+.home-panels{padding:58px 0 15px;background:linear-gradient(180deg,rgba(5,14,8,.2),#030a05);position:relative;z-index:2}
 .home-panel{margin-bottom:55px}
 .home-panel-title{text-align:center;margin-bottom:20px}
 .home-panel-title h2{font-size:clamp(25px,3vw,34px);font-weight:900;color:var(--text);margin:5px}
@@ -624,6 +725,7 @@ padding-bottom:35px
 .label-top{right:3%}
 .label-bottom{left:3%}
 .header-contact{display:none}
+.hero-cards{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
 main>section{padding:52px 0}
@@ -650,6 +752,8 @@ main>section{padding:52px 0}
 .label-top{top:10px}
 .label-bottom{bottom:10px}
 .hero-bottom-line .container{gap:8px;font-size:9px}
+.hero-cards{grid-template-columns:1fr 1fr;gap:10px}
+.hero-card{height:140px}
 .tile{padding:23px}
 .product-photo{height:185px}
 .calculator-box{padding:19px}
@@ -700,6 +804,11 @@ transition:none!important
 
 <main>
 <section class="hero active-page" id="home">
+
+<!-- خلفية الملعب + أشعة الضوء (عناصر جديدة للتصميم) -->
+<div class="hero-stadium-bg"></div>
+<div class="hero-light-beams"><i></i><i></i><i></i><i></i><i></i></div>
+
 <div class="container hero-layout">
 <div class="hero-content">
 <div class="hero-kicker"><span class="pulse-dot"></span> حلول متكاملة للملاعب الرياضية</div>
@@ -743,6 +852,26 @@ fetchpriority="high"
 <div class="floating-leaf leaf-one">✦</div>
 <div class="floating-leaf leaf-two">✧</div>
 </div>
+</div>
+</div>
+
+<!-- الـ 4 كروت السفلية (عناصر جديدة للتصميم) -->
+<div class="container hero-cards">
+<div class="hero-card" onclick="go('gallery')">
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80" alt="معرض الأعمال">
+<div class="hero-card-label">معرض الأعمال</div>
+</div>
+<div class="hero-card" onclick="openCategory('supplies')">
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=80" alt="مستلزمات النجيلة">
+<div class="hero-card-label">مستلزمات النجيلة</div>
+</div>
+<div class="hero-card" onclick="openCategory('turf')">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="أنواع النجيل">
+<div class="hero-card-label">أنواع النجيل</div>
+</div>
+<div class="hero-card hero-card-gold" onclick="go('categories')">
+<div class="gift">🎁</div>
+<strong>عروض وخصومات<br>مميزة</strong>
 </div>
 </div>
 
