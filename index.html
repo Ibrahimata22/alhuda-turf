@@ -27,9 +27,7 @@
 html{scroll-behavior:smooth}
 body{
 font-family:Cairo,sans-serif;
-background:
-radial-gradient(ellipse at 80% 0%,rgba(28,160,66,.14),transparent 36%),
-#020805;
+background:radial-gradient(ellipse at 80% 0%,rgba(28,160,66,.14),transparent 36%),#020805;
 color:var(--text);
 line-height:1.8;
 min-height:100vh
@@ -38,205 +36,89 @@ a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
 .container{width:min(1200px,92%);margin:auto}
-
 header{
-position:sticky;
-top:0;
-z-index:100;
+position:sticky;top:0;z-index:100;
 background:rgba(2,9,5,.94);
 border-bottom:1px solid rgba(109,255,145,.2);
 backdrop-filter:blur(16px);
 box-shadow:0 10px 35px rgba(0,0,0,.3)
 }
-.header-main{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-padding:13px 0
-}
+.header-main{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0}
 .brand{display:flex;align-items:center;gap:13px;min-width:0}
 .logo-icon{
-width:59px;height:59px;flex-shrink:0;
-display:grid;place-items:center;
-border-radius:19px;
-background:linear-gradient(145deg,#20b64e,#092315);
+width:59px;height:59px;flex-shrink:0;display:grid;place-items:center;
+border-radius:19px;background:linear-gradient(145deg,#20b64e,#092315);
 border:1px solid rgba(215,182,107,.65);
-box-shadow:0 8px 28px rgba(35,220,85,.23);
-font-size:32px
+box-shadow:0 8px 28px rgba(35,220,85,.23);font-size:32px
 }
-.brand-info h1{
-color:var(--gold);
-font-size:22px;
-font-weight:900;
-line-height:1.4
-}
+.brand-info h1{color:var(--gold);font-size:22px;font-weight:900;line-height:1.4}
 .brand-subtitle{color:var(--light);font-size:13px;font-weight:800}
 .brand-address{color:var(--muted);font-size:11px;margin-top:2px}
 .brand-description{color:#d1d9d2;font-size:10px}
 .header-contact{white-space:nowrap}
 .nav{border-top:1px solid rgba(255,255,255,.055);padding:10px 0}
-.nav-links{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:25px;
-flex-wrap:wrap;
-font-size:12px;
-font-weight:800
-}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap;font-size:12px;font-weight:800}
 .nav-links a{color:#e0e8e1;transition:.2s;position:relative;padding:4px 0}
 .nav-links a:hover{color:var(--light)}
-.nav-links a:after{
-content:"";
-position:absolute;
-right:0;
-bottom:-5px;
-width:0;
-height:2px;
-background:var(--gold);
-transition:.25s
-}
+.nav-links a:after{content:"";position:absolute;right:0;bottom:-5px;width:0;height:2px;background:var(--gold);transition:.25s}
 .nav-links a:hover:after{width:100%}
-
 .btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-background:linear-gradient(135deg,#25d45b,#087b31);
-color:white;
-padding:12px 20px;
-border:1px solid rgba(109,255,145,.2);
-border-radius:11px;
-font-weight:800;
-transition:.25s;
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+background:linear-gradient(135deg,#25d45b,#087b31);color:white;
+padding:12px 20px;border:1px solid rgba(109,255,145,.2);
+border-radius:11px;font-weight:800;transition:.25s;
 box-shadow:0 8px 22px rgba(24,180,65,.2)
 }
 .btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.btn-outline{
-background:rgba(255,255,255,.025);
-border:1px solid var(--gold);
-color:var(--gold);
-box-shadow:none
-}
+.btn-outline{background:rgba(255,255,255,.025);border:1px solid var(--gold);color:var(--gold);box-shadow:none}
 .btn-small{padding:9px 14px;font-size:12px}
-
 main>section{display:none!important;padding:76px 0}
 main>section.active-page{display:block!important}
 main>section.hero{padding:0}
-
-/* ===== تصميم الواجهة رقم 4 ===== */
-.hero{
-position:relative;
-overflow:hidden;
-background:#020805
-}
+.hero{position:relative;overflow:hidden;background:#020805}
 .hero-stadium-bg{
-position:absolute;
-inset:0;
-z-index:0;
+position:absolute;inset:0;z-index:0;
 background:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1920&q=80') center/cover no-repeat;
 opacity:.55
 }
-.hero-stadium-bg:after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(115deg,rgba(2,8,5,.92) 0%,rgba(7,24,13,.78) 50%,rgba(2,8,5,.55) 100%)
-}
-.hero-light-beams{
-position:absolute;
-inset:0;
-z-index:1;
-pointer-events:none;
-overflow:hidden
-}
+.hero-stadium-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(2,8,5,.92) 0%,rgba(7,24,13,.78) 50%,rgba(2,8,5,.55) 100%)}
+.hero-light-beams{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .hero-light-beams i{
-position:absolute;
-top:-60px;
-width:2px;
-height:280px;
+position:absolute;top:-60px;width:2px;height:280px;
 background:linear-gradient(to bottom,rgba(109,255,145,.55),transparent);
-transform-origin:top center;
-animation:beamFloat 3.5s ease-in-out infinite
+transform-origin:top center;animation:beamFloat 3.5s ease-in-out infinite
 }
 .hero-light-beams i:nth-child(1){left:18%;transform:rotate(-18deg);animation-delay:0s}
 .hero-light-beams i:nth-child(2){left:32%;transform:rotate(-8deg);animation-delay:.6s}
 .hero-light-beams i:nth-child(3){left:50%;transform:rotate(0deg);animation-delay:1.2s}
 .hero-light-beams i:nth-child(4){left:68%;transform:rotate(8deg);animation-delay:1.8s}
 .hero-light-beams i:nth-child(5){left:82%;transform:rotate(18deg);animation-delay:2.4s}
-@keyframes beamFloat{
-0%,100%{opacity:.35;height:240px}
-50%{opacity:.85;height:340px}
-}
+@keyframes beamFloat{0%,100%{opacity:.35;height:240px}50%{opacity:.85;height:340px}}
 .hero:before{
-content:"";
-position:absolute;
-inset:0;
-z-index:1;
-opacity:.08;
-pointer-events:none;
-background-image:
-linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+content:"";position:absolute;inset:0;z-index:1;opacity:.08;pointer-events:none;
+background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
 background-size:55px 55px
 }
 .hero:after{
-content:"";
-position:absolute;
-inset:0;
-z-index:1;
-pointer-events:none;
-opacity:.17;
-background:
-radial-gradient(ellipse at 10% 15%,#d9ffe1 0,transparent 13%),
-radial-gradient(ellipse at 90% 15%,#d9ffe1 0,transparent 13%);
+content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.17;
+background:radial-gradient(ellipse at 10% 15%,#d9ffe1 0,transparent 13%),radial-gradient(ellipse at 90% 15%,#d9ffe1 0,transparent 13%);
 filter:blur(22px)
 }
 .hero-layout{
-position:relative;
-z-index:2;
-min-height:570px;
-display:grid;
-grid-template-columns:1.05fr .95fr;
-align-items:center;
-gap:35px;
-padding-top:45px;
-padding-bottom:55px
+position:relative;z-index:2;min-height:570px;
+display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+gap:35px;padding-top:45px;padding-bottom:55px
 }
 .hero-content{max-width:650px;padding:35px 0}
 .hero-kicker{
-display:inline-flex;
-align-items:center;
-gap:9px;
-color:#d8e8da;
-background:rgba(255,255,255,.055);
-border:1px solid rgba(109,255,145,.2);
-padding:7px 13px;
-border-radius:30px;
-font-size:12px;
-margin-bottom:20px
+display:inline-flex;align-items:center;gap:9px;color:#d8e8da;
+background:rgba(255,255,255,.055);border:1px solid rgba(109,255,145,.2);
+padding:7px 13px;border-radius:30px;font-size:12px;margin-bottom:20px
 }
-.pulse-dot{
-width:8px;
-height:8px;
-border-radius:50%;
-background:#66ff8c;
-box-shadow:0 0 0 5px rgba(102,230,138,.12),0 0 18px #66ff8c
-}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#66ff8c;box-shadow:0 0 0 5px rgba(102,230,138,.12),0 0 18px #66ff8c}
 .eyebrow{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.4px}
-.hero h2{
-font-size:clamp(36px,5.2vw,62px);
-line-height:1.35;
-letter-spacing:-1px;
-margin:12px 0 18px;
-font-weight:900
-}
-.hero h2 span{
-color:var(--gold);
-text-shadow:0 0 30px rgba(215,182,107,.35)
-}
+.hero h2{font-size:clamp(36px,5.2vw,62px);line-height:1.35;letter-spacing:-1px;margin:12px 0 18px;font-weight:900}
+.hero h2 span{color:var(--gold);text-shadow:0 0 30px rgba(215,182,107,.35)}
 .hero p{max-width:550px;font-size:15px;line-height:2.1;color:#c1cec3}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
 .actions .btn{min-width:155px;border-radius:30px}
@@ -245,391 +127,130 @@ text-shadow:0 0 30px rgba(215,182,107,.35)
 .hero-proof strong{font-size:13px;color:#f3f8f3}
 .hero-proof span{font-size:11px;color:var(--muted)}
 .hero-proof i{height:30px;width:1px;background:rgba(255,255,255,.18)}
-
-.hero-visual{
-position:relative;
-min-height:430px;
-display:grid;
-place-items:center
-}
-.visual-glow{
-position:absolute;
-width:85%;
-aspect-ratio:1;
-border-radius:50%;
-background:rgba(52,255,105,.2);
-filter:blur(75px)
-}
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center}
+.visual-glow{position:absolute;width:85%;aspect-ratio:1;border-radius:50%;background:rgba(52,255,105,.2);filter:blur(75px)}
 .pitch-frame{
-position:relative;
-width:min(100%,490px);
-padding:17px;
-border:1px solid rgba(109,255,145,.48);
-border-radius:27px;
+position:relative;width:min(100%,490px);padding:17px;
+border:1px solid rgba(109,255,145,.48);border-radius:27px;
 background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025));
-box-shadow:
-0 30px 80px rgba(0,0,0,.55),
-0 0 35px rgba(40,255,100,.13);
+box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 35px rgba(40,255,100,.13);
 transform:perspective(900px) rotateY(-9deg) rotateX(3deg)
 }
 .pitch{
-position:relative;
-aspect-ratio:1.28;
-border:2px solid rgba(238,255,239,.7);
-border-radius:9px;
-overflow:hidden;
-background:
-repeating-linear-gradient(
-90deg,
-#105c2b 0 12.5%,
-#167538 12.5% 25%
-)
+position:relative;aspect-ratio:1.28;border:2px solid rgba(238,255,239,.7);
+border-radius:9px;overflow:hidden;
+background:repeating-linear-gradient(90deg,#105c2b 0 12.5%,#167538 12.5% 25%)
 }
-.pitch:before{
-content:"";
-position:absolute;
-inset:0;
-z-index:1;
-background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08),transparent 65%);
-pointer-events:none
-}
-.pitch-midline{
-position:absolute;
-top:0;bottom:0;left:50%;
-border-left:2px solid rgba(255,255,255,.8)
-}
-.pitch-circle{
-position:absolute;
-width:27%;
-aspect-ratio:1;
-left:50%;top:50%;
-transform:translate(-50%,-50%);
-border:2px solid rgba(255,255,255,.8);
-border-radius:50%
-}
-.pitch-box{
-position:absolute;
-top:25%;
-height:50%;
-width:18%;
-border:2px solid rgba(255,255,255,.8)
-}
+.pitch:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08),transparent 65%);pointer-events:none}
+.pitch-midline{position:absolute;top:0;bottom:0;left:50%;border-left:2px solid rgba(255,255,255,.8)}
+.pitch-circle{position:absolute;width:27%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.8);border-radius:50%}
+.pitch-box{position:absolute;top:25%;height:50%;width:18%;border:2px solid rgba(255,255,255,.8)}
 .pitch-box-right{right:0;border-right:0}
 .pitch-box-left{left:0;border-left:0}
-.pitch-goal{
-position:absolute;
-top:39%;
-height:22%;
-width:5%;
-border:2px solid rgba(255,255,255,.75)
-}
+.pitch-goal{position:absolute;top:39%;height:22%;width:5%;border:2px solid rgba(255,255,255,.75)}
 .pitch-goal-right{right:-1px;border-right:0}
 .pitch-goal-left{left:-1px;border-left:0}
-
 .player-animation{
-position:absolute;
-z-index:4;
-left:4%;
-top:3%;
-width:92%;
-height:94%;
-object-fit:contain;
-filter:
-drop-shadow(0 5px 8px rgba(0,0,0,.55))
-drop-shadow(0 0 13px rgba(90,255,130,.22));
-pointer-events:none
+position:absolute;z-index:4;left:4%;top:3%;width:92%;height:94%;
+object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55)) drop-shadow(0 0 13px rgba(90,255,130,.22));pointer-events:none
 }
-
-.visual-label{
-position:absolute;
-z-index:6;
-background:rgba(4,15,8,.94);
-border:1px solid rgba(109,255,145,.4);
-border-radius:12px;
-padding:10px 15px;
-color:#e8f2e9;
-font-size:12px;
-box-shadow:0 12px 30px rgba(0,0,0,.35)
-}
+.visual-label{position:absolute;z-index:6;background:rgba(4,15,8,.94);border:1px solid rgba(109,255,145,.4);border-radius:12px;padding:10px 15px;color:#e8f2e9;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .visual-label span{color:var(--gold);font-weight:900;margin-left:7px}
 .label-top{top:30px;right:-5px}
 .label-bottom{bottom:30px;left:0}
 .floating-leaf{position:absolute;color:var(--gold);opacity:.8;font-size:26px}
 .leaf-one{top:15%;left:12%}
 .leaf-two{bottom:12%;right:10%;font-size:35px}
-
-/* ===== الـ 4 كروت السفلية ===== */
-.hero-cards{
-position:relative;
-z-index:2;
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:18px;
-padding:0 0 40px
-}
-.hero-card{
-position:relative;
-border-radius:16px;
-overflow:hidden;
-height:170px;
-cursor:pointer;
-transition:.25s;
-border:1px solid rgba(109,255,145,.18);
-box-shadow:0 12px 30px rgba(0,0,0,.3)
-}
-.hero-card:hover{
-transform:translateY(-5px);
-box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 20px rgba(60,255,110,.1)
-}
-.hero-card img{
-width:100%;height:100%;
-object-fit:cover;
-display:block
-}
-.hero-card-label{
-position:absolute;
-bottom:0;right:0;left:0;
-padding:14px;
-background:linear-gradient(transparent,rgba(0,0,0,.92));
-text-align:center;
-font-size:15px;
-font-weight:800;
-color:#fff
-}
-.hero-card-gold{
-background:linear-gradient(135deg,#d4a843,#f0c060,#d4a843);
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:20px;
-border:1px solid rgba(255,255,255,.25)
-}
-.hero-card-gold .gift{
-width:52px;height:52px;
-background:rgba(0,0,0,.18);
-border-radius:50%;
-display:grid;place-items:center;
-font-size:24px;
-margin-bottom:10px
-}
-.hero-card-gold strong{
-font-size:16px;
-font-weight:900;
-color:#1a1a1a;
-line-height:1.4
-}
-
-.hero-bottom-line{
-border-top:1px solid rgba(109,255,145,.12);
-background:rgba(0,0,0,.3);
-position:relative;
-z-index:2
-}
-.hero-bottom-line .container{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:18px;
-flex-wrap:wrap;
-padding:13px 0;
-color:#b8c8bb;
-font-size:11px
-}
+.hero-cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 0 40px}
+.hero-card{position:relative;border-radius:16px;overflow:hidden;height:170px;cursor:pointer;transition:.25s;border:1px solid rgba(109,255,145,.18);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.hero-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 20px rgba(60,255,110,.1)}
+.hero-card img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card-label{position:absolute;bottom:0;right:0;left:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.92));text-align:center;font-size:15px;font-weight:800;color:#fff}
+.hero-card-gold{background:linear-gradient(135deg,#d4a843,#f0c060,#d4a843);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px solid rgba(255,255,255,.25)}
+.hero-card-gold .gift{width:52px;height:52px;background:rgba(0,0,0,.18);border-radius:50%;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.hero-card-gold strong{font-size:16px;font-weight:900;color:#1a1a1a;line-height:1.4}
+.hero-bottom-line{border-top:1px solid rgba(109,255,145,.12);background:rgba(0,0,0,.3);position:relative;z-index:2}
+.hero-bottom-line .container{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 0;color:#b8c8bb;font-size:11px}
 .hero-bottom-line b{color:var(--gold)}
-
 .heading{text-align:center;margin-bottom:35px}
 .heading h2{font-size:clamp(25px,3vw,34px);font-weight:900;margin:5px}
 .heading p{font-size:14px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
-.tile{
-position:relative;
-background:linear-gradient(145deg,#10271a,#07130b);
-border:1px solid rgba(109,255,145,.12);
-border-radius:18px;
-padding:28px 20px;
-text-align:center;
-cursor:pointer;
-transition:.25s;
-box-shadow:0 12px 30px rgba(0,0,0,.2);
-overflow:hidden
-}
-.tile:hover{
-border-color:rgba(101,255,138,.55);
-box-shadow:0 18px 38px rgba(0,0,0,.3),0 0 20px rgba(60,255,110,.08);
-transform:translateY(-6px)
-}
-.tile .emoji{
-display:inline-grid;
-place-items:center;
-width:72px;height:72px;
-border-radius:22px;
-background:rgba(49,155,76,.12);
-border:1px solid rgba(101,229,138,.18);
-font-size:36px;
-margin-bottom:10px
-}
+.tile{position:relative;background:linear-gradient(145deg,#10271a,#07130b);border:1px solid rgba(109,255,145,.12);border-radius:18px;padding:28px 20px;text-align:center;cursor:pointer;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.2);overflow:hidden}
+.tile:hover{border-color:rgba(101,255,138,.55);box-shadow:0 18px 38px rgba(0,0,0,.3),0 0 20px rgba(60,255,110,.08);transform:translateY(-6px)}
+.tile .emoji{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:22px;background:rgba(49,155,76,.12);border:1px solid rgba(101,229,138,.18);font-size:36px;margin-bottom:10px}
 .tile h3{font-size:18px;margin:5px}
 .tile p{font-size:13px;color:var(--muted)}
 .products-section,.gallery-section{background:linear-gradient(180deg,#07160c,#040b06)}
 .tools{display:flex;gap:10px;margin-bottom:20px}
-.search{
-flex:1;
-min-width:200px;
-background:#0a1b10;
-border:1px solid var(--line);
-padding:13px 16px;
-border-radius:12px;
-color:white;
-outline:none
-}
+.search{flex:1;min-width:200px;background:#0a1b10;border:1px solid var(--line);padding:13px 16px;border-radius:12px;color:white;outline:none}
 .search:focus{border-color:var(--green)}
-.product{
-background:linear-gradient(145deg,#10241a,#07130b);
-border:1px solid var(--line);
-border-radius:17px;
-overflow:hidden;
-transition:.25s;
-box-shadow:0 12px 30px rgba(0,0,0,.2)
-}
-.product:hover{
-border-color:rgba(101,229,138,.45);
-transform:translateY(-5px);
-box-shadow:0 18px 36px rgba(0,0,0,.3)
-}
-.product-photo{
-height:205px;
-background:radial-gradient(circle at 50% 40%,#286d39,#102519 72%);
-display:grid;
-place-items:center;
-overflow:hidden
-}
+.product{background:linear-gradient(145deg,#10241a,#07130b);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.product:hover{border-color:rgba(101,229,138,.45);transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.3)}
+.product-photo{height:205px;background:radial-gradient(circle at 50% 40%,#286d39,#102519 72%);display:grid;place-items:center;overflow:hidden}
 .product-photo img{width:100%;height:100%;object-fit:cover}
-.product-photo .emoji{
-width:82px;height:82px;
-display:grid;
-place-items:center;
-border-radius:25px;
-background:rgba(255,255,255,.08);
-border:1px solid rgba(255,255,255,.12);
-font-size:48px
-}
+.product-photo .emoji{width:82px;height:82px;display:grid;place-items:center;border-radius:25px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:48px}
 .product-body{padding:19px}
 .tag{font-size:11px;color:var(--gold);font-weight:800}
 .product h3{font-size:19px;margin:5px 0}
 .product p{font-size:13px;color:var(--muted);min-height:42px;line-height:1.9}
-.product-bottom{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-margin-top:13px;
-flex-wrap:wrap
-}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;flex-wrap:wrap}
 .price{color:var(--light);font-size:13px;font-weight:800}
-.back-row{
+
+/* أزرار المنتج والاستفسار */
+.product-actions{
 display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-bottom:20px;
-flex-wrap:wrap
+flex-direction:column;
+gap:9px;
+width:100%;
+margin-top:13px
 }
-.back-btn{
-background:var(--surface2);
-border:1px solid var(--line);
-color:white;
-padding:10px 16px;
-border-radius:11px
+.product-actions .btn{width:100%}
+.product-inquiry{
+background:rgba(37,212,91,.10);
+border:1px solid rgba(109,255,145,.35);
+color:var(--light);
+box-shadow:none
 }
+.product-inquiry:hover{
+background:rgba(37,212,91,.2)
+}
+.price-contact{
+color:var(--gold);
+font-size:12px;
+font-weight:800
+}
+
+.back-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.back-btn{background:var(--surface2);border:1px solid var(--line);color:white;padding:10px 16px;border-radius:11px}
 .breadcrumb{font-size:12px;color:var(--muted)}
 .empty{display:none;text-align:center;color:var(--muted);padding:25px;grid-column:1/-1}
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
-.detail-photo{
-height:340px;
-border-radius:18px;
-overflow:hidden;
-border:1px solid var(--line);
-background:radial-gradient(circle,#1d5830,#102116);
-display:grid;
-place-items:center;
-box-shadow:0 20px 50px rgba(0,0,0,.2)
-}
+.detail-photo{height:340px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle,#1d5830,#102116);display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.2)}
 .detail-photo img{width:100%;height:100%;object-fit:cover}
 .detail-photo .emoji{font-size:100px}
-.detail-info{
-background:linear-gradient(145deg,#10241a,#07130b);
-border:1px solid var(--line);
-border-radius:18px;
-padding:28px
-}
+.detail-info{background:linear-gradient(145deg,#10241a,#07130b);border:1px solid var(--line);border-radius:18px;padding:28px}
 .detail-info h2{font-size:25px;margin:5px 0 12px}
 .detail-info p{color:var(--muted);white-space:pre-line}
 .detail-price{font-size:22px;color:var(--light);font-weight:900;margin:18px 0}
+.detail-price.price-contact{font-size:16px;color:var(--gold)}
 .detail-info .btn{margin-top:12px}
 .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.service-card{
-background:linear-gradient(145deg,#10271a,#07130b);
-padding:25px;
-border:1px solid var(--line);
-border-radius:17px
-}
+.service-card{background:linear-gradient(145deg,#10271a,#07130b);padding:25px;border:1px solid var(--line);border-radius:17px}
 .service-card h3{margin-bottom:5px}
 .service-card p{color:var(--muted)}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gallery-placeholder{
-min-height:190px;
-border:1px dashed rgba(215,182,107,.35);
-border-radius:15px;
-display:grid;
-place-items:center;
-color:var(--muted);
-text-align:center;
-padding:15px;
-background:linear-gradient(145deg,#10271a,#07130b)
-}
+.gallery-placeholder{min-height:190px;border:1px dashed rgba(215,182,107,.35);border-radius:15px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:15px;background:linear-gradient(145deg,#10271a,#07130b)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.about-art{
-min-height:320px;
-display:grid;
-place-items:center;
-background:radial-gradient(circle,#1b5830,#07130b);
-border:1px solid rgba(215,182,107,.2);
-border-radius:22px;
-font-size:90px
-}
+.about-art{min-height:320px;display:grid;place-items:center;background:radial-gradient(circle,#1b5830,#07130b);border:1px solid rgba(215,182,107,.2);border-radius:22px;font-size:90px}
 .about-copy h2{font-size:29px}
 .about-copy p{color:var(--muted);margin:10px 0}
-.calculator-box{
-max-width:820px;
-margin:auto;
-background:linear-gradient(145deg,#10271a,#07130b);
-border:1px solid var(--line);
-border-radius:20px;
-padding:30px;
-box-shadow:0 22px 55px rgba(0,0,0,.3)
-}
+.calculator-box{max-width:820px;margin:auto;background:linear-gradient(145deg,#10271a,#07130b);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 22px 55px rgba(0,0,0,.3)}
 .calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .calc-field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
-.calc-field input{
-width:100%;
-background:#07120b;
-border:1px solid var(--line);
-border-radius:12px;
-padding:15px;
-color:white;
-outline:none
-}
+.calc-field input{width:100%;background:#07120b;border:1px solid var(--line);border-radius:12px;padding:15px;color:white;outline:none}
 .calc-field input:focus{border-color:var(--green)}
-.calc-result{
-margin-top:18px;
-padding:23px;
-background:rgba(41,123,59,.1);
-border:1px solid rgba(101,229,138,.17);
-border-radius:15px;
-text-align:center
-}
+.calc-result{margin-top:18px;padding:23px;background:rgba(41,123,59,.1);border:1px solid rgba(101,229,138,.17);border-radius:15px;text-align:center}
 .calc-result strong{display:block;color:var(--light);font-size:30px;margin:4px}
 .calc-note{font-size:12px;color:var(--muted);margin-top:8px}
 .home-panels{padding:58px 0 15px;background:linear-gradient(180deg,rgba(5,14,8,.2),#030a05);position:relative;z-index:2}
@@ -637,88 +258,26 @@ text-align:center
 .home-panel-title{text-align:center;margin-bottom:20px}
 .home-panel-title h2{font-size:clamp(25px,3vw,34px);font-weight:900;color:var(--text);margin:5px}
 .home-panel-title p{font-size:13px;color:var(--muted)}
-.offer-empty{
-background:linear-gradient(145deg,#10241a,#07130b);
-border:1px dashed rgba(215,182,107,.4);
-border-radius:18px;
-padding:35px;
-text-align:center;
-color:var(--muted)
-}
+.offer-empty{background:linear-gradient(145deg,#10241a,#07130b);border:1px dashed rgba(215,182,107,.4);border-radius:18px;padding:35px;text-align:center;color:var(--muted)}
 .home-work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.home-work-card{
-background:linear-gradient(145deg,#10241a,#07130b);
-border:1px solid var(--line);
-border-radius:18px;
-padding:22px
-}
+.home-work-card{background:linear-gradient(145deg,#10241a,#07130b);border:1px solid var(--line);border-radius:18px;padding:22px}
 .home-work-card h3{color:var(--light);margin-bottom:8px}
 .home-work-card p{color:var(--muted);font-size:13px}
 .home-work-images{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.home-work-image{
-min-height:115px;
-background:linear-gradient(145deg,#193a24,#0c1c11);
-border:1px dashed rgba(215,182,107,.28);
-border-radius:12px;
-display:grid;
-place-items:center;
-text-align:center;
-color:var(--muted);
-font-size:12px;
-padding:8px
-}
-.contact-box{
-background:
-radial-gradient(circle at 50% 0%,rgba(49,155,76,.2),transparent 60%),
-linear-gradient(135deg,#102d1b,#06130b);
-border:1px solid #806d3b;
-border-radius:22px;
-padding:42px;
-text-align:center;
-box-shadow:0 20px 50px rgba(0,0,0,.25)
-}
+.home-work-image{min-height:115px;background:linear-gradient(145deg,#193a24,#0c1c11);border:1px dashed rgba(215,182,107,.28);border-radius:12px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:8px}
+.contact-box{background:radial-gradient(circle at 50% 0%,rgba(49,155,76,.2),transparent 60%),linear-gradient(135deg,#102d1b,#06130b);border:1px solid #806d3b;border-radius:22px;padding:42px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .contact-box p{color:var(--muted);margin:8px}
 .address{color:var(--gold);margin:15px}
-footer{
-background:#010402;
-border-top:1px solid rgba(215,182,107,.2);
-padding:32px 0
-}
-.footer-row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:15px;
-flex-wrap:wrap
-}
+footer{background:#010402;border-top:1px solid rgba(215,182,107,.2);padding:32px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .footer-row .logo-icon{width:48px;height:48px;font-size:26px;border-radius:13px}
 .footer-row .brand-info h1{font-size:17px}
-.marketing{
-text-align:center;
-border-top:1px solid var(--line);
-margin-top:25px;
-padding-top:16px;
-color:var(--muted);
-font-size:12px
-}
-.marketing a{
-display:inline-block;
-border:1px solid var(--gold);
-color:var(--gold);
-padding:6px 13px;
-border-radius:8px;
-margin-top:8px
-}
-
+.marketing{text-align:center;border-top:1px solid var(--line);margin-top:25px;padding-top:16px;color:var(--muted);font-size:12px}
+.marketing a{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:6px 13px;border-radius:8px;margin-top:8px}
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .detail{grid-template-columns:1fr}
-.hero-layout{
-grid-template-columns:1fr;
-gap:0;
-padding-top:45px;
-padding-bottom:35px
-}
+.hero-layout{grid-template-columns:1fr;gap:0;padding-top:45px;padding-bottom:35px}
 .hero-content{padding:25px 0 10px}
 .hero-visual{min-height:350px;margin:5px 0 15px}
 .pitch-frame{width:min(88%,450px)}
@@ -764,11 +323,7 @@ main>section{padding:52px 0}
 .footer-row{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{
-scroll-behavior:auto!important;
-animation:none!important;
-transition:none!important
-}
+*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -787,9 +342,7 @@ transition:none!important
 </a>
 <a class="btn btn-small header-contact" href="https://wa.me/201099982670" target="_blank" rel="noopener">💬 واتساب الشركة</a>
 </div>
-<div class="nav">
-<div class="container">
-<nav class="nav-links">
+<div class="nav"><div class="container"><nav class="nav-links">
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
 <a href="#services">التركيب والصيانة</a>
@@ -797,18 +350,13 @@ transition:none!important
 <a href="#gallery">معرض الأعمال</a>
 <a href="#about">من نحن</a>
 <a href="#contact">تواصل معنا</a>
-</nav>
-</div>
-</div>
+</nav></div></div>
 </header>
 
 <main>
 <section class="hero active-page" id="home">
-
-<!-- خلفية الملعب + أشعة الضوء -->
 <div class="hero-stadium-bg"></div>
 <div class="hero-light-beams"><i></i><i></i><i></i><i></i><i></i></div>
-
 <div class="container hero-layout">
 <div class="hero-content">
 <div class="hero-kicker"><span class="pulse-dot"></span> حلول متكاملة للملاعب الرياضية</div>
@@ -820,16 +368,13 @@ transition:none!important
 <a class="btn btn-outline" href="https://wa.me/201099982670" target="_blank" rel="noopener">تحدث مع فريقنا</a>
 </div>
 <div class="hero-proof">
-<div><strong>منتجات متنوعة</strong><span>للملعب من الألف للياء</span></div>
-<i></i>
+<div><strong>منتجات متنوعة</strong><span>للملعب من الألف للياء</span></div><i></i>
 <div><strong>دكرنس – الدقهلية</strong><span>نخدم احتياجات الملاعب</span></div>
 </div>
 </div>
-
 <div class="hero-visual" aria-label="لاعب كرة قدم يشوط الكرة على ملعب">
 <div class="visual-glow"></div>
 <div class="visual-label label-top"><span>01</span> جودة وتجهيز</div>
-
 <div class="pitch-frame">
 <div class="pitch">
 <div class="pitch-midline"></div>
@@ -838,16 +383,8 @@ transition:none!important
 <div class="pitch-box pitch-box-left"></div>
 <div class="pitch-goal pitch-goal-right"></div>
 <div class="pitch-goal pitch-goal-left"></div>
-
-<img
-class="player-animation"
-src="player-kick.gif"
-alt="لاعب كرة قدم يشوط الكرة"
-fetchpriority="high"
->
-
+<img class="player-animation" src="player-kick.gif" alt="لاعب كرة قدم يشوط الكرة" fetchpriority="high">
 </div>
-
 <div class="visual-label label-bottom"><span>✦</span> ملعبك يستحق الأفضل</div>
 <div class="floating-leaf leaf-one">✦</div>
 <div class="floating-leaf leaf-two">✧</div>
@@ -855,37 +392,21 @@ fetchpriority="high"
 </div>
 </div>
 
-<!-- الـ 4 كروت السفلية -->
 <div class="container hero-cards">
-<div class="hero-card" onclick="go('gallery')">
-<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80" alt="معرض الأعمال">
-<div class="hero-card-label">معرض الأعمال</div>
-</div>
-<div class="hero-card" onclick="openCategory('supplies')">
-<img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=80" alt="مستلزمات النجيلة">
-<div class="hero-card-label">مستلزمات النجيلة</div>
-</div>
-<div class="hero-card" onclick="openCategory('turf')">
-<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="أنواع النجيل">
-<div class="hero-card-label">أنواع النجيل</div>
-</div>
-<div class="hero-card hero-card-gold" onclick="go('categories')">
-<div class="gift">🎁</div>
-<strong>عروض وخصومات<br>مميزة</strong>
-</div>
+<div class="hero-card" onclick="go('gallery')"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80" alt="معرض الأعمال"><div class="hero-card-label">معرض الأعمال</div></div>
+<div class="hero-card" onclick="openCategory('supplies')"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=80" alt="مستلزمات النجيلة"><div class="hero-card-label">مستلزمات النجيلة</div></div>
+<div class="hero-card" onclick="openCategory('turf')"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="أنواع النجيل"><div class="hero-card-label">أنواع النجيل</div></div>
+<div class="hero-card hero-card-gold" onclick="go('categories')"><div class="gift">🎁</div><strong>عروض وخصومات<br>مميزة</strong></div>
 </div>
 
-<div class="hero-bottom-line">
-<div class="container">
+<div class="hero-bottom-line"><div class="container">
 <span>النجيل الصناعي</span><b>•</b>
 <span>مستلزمات الملاعب</span><b>•</b>
 <span>التركيب والصيانة</span><b>•</b>
 <span>تجهيزات متكاملة</span>
-</div>
-</div>
+</div></div>
 
-<div class="home-panels">
-<div class="container">
+<div class="home-panels"><div class="container">
 <div class="home-panel">
 <div class="home-panel-title">
 <div class="eyebrow">أفضل عروضنا</div>
@@ -894,7 +415,6 @@ fetchpriority="high"
 </div>
 <div class="offer-empty">🎁 سيتم عرض المنتجات والخدمات المتاحة عليها عروض وخصومات هنا.</div>
 </div>
-
 <div class="home-panel">
 <div class="home-panel-title">
 <div class="eyebrow">نفخر بأعمالنا</div>
@@ -920,8 +440,7 @@ fetchpriority="high"
 </div>
 </div>
 </div>
-</div>
-</div>
+</div></div>
 </section>
 
 <section id="categories">
@@ -1085,6 +604,30 @@ fetchpriority="high"
 const WA="201099982670";
 const SITE_SETTINGS={turfPricePerSqm:null};
 
+/* تكوين رابط واتساب خاص بكل منتج */
+function productWhatsAppLink(product){
+const message=
+"السلام عليكم، أريد الاستفسار عن المنتج: "+product.name+
+" من قسم: "+(product.category||"")+
+" من شركة الهدى لتجارة النجيل الصناعي.";
+
+return "https://wa.me/"+WA+"?text="+encodeURIComponent(message);
+}
+
+/* التحقق من وجود سعر للمنتج */
+function hasProductPrice(product){
+return product.price!==undefined&&
+product.price!==null&&
+String(product.price).trim()!=="";
+}
+
+/* عرض السعر أو رسالة التواصل */
+function productPriceText(product){
+return hasProductPrice(product)
+?String(product.price)
+:"تواصل معنا لمعرفة السعر";
+}
+
 const catalog=[
 {id:"turf",name:"النجيلة",icon:"🌱",description:"أنواع النجيل الصناعي",subs:[
 {id:"new",name:"نجيلة جديدة",icon:"🌱"},
@@ -1243,18 +786,26 @@ show("browse");
 
 function renderProductList(list){
 const grid=document.getElementById("browseGrid");
+
 grid.innerHTML=list.map(product=>`
 <article class="product">
 <div class="product-photo">
-${product.image?`<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">`:`<span class="emoji">${product.icon||"🌱"}</span>`}
+${product.image
+?`<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy">`
+:`<span class="emoji">${escapeHtml(product.icon||"🌱")}</span>`}
 </div>
 <div class="product-body">
-<span class="tag">${escapeHtml(product.category)}</span>
+<span class="tag">${escapeHtml(product.category||"")}</span>
 <h3>${escapeHtml(product.name)}</h3>
-<p>${escapeHtml(product.description)}</p>
+<p>${escapeHtml(product.description||"")}</p>
 <div class="product-bottom">
-${product.price!==undefined&&product.price!==null&&String(product.price).trim()!==""?`<span class="price">${escapeHtml(String(product.price))}</span>`:""}
+<span class="${hasProductPrice(product)?"price":"price-contact"}">${escapeHtml(productPriceText(product))}</span>
+</div>
+<div class="product-actions">
 <button class="btn btn-small" onclick="openProduct(${Number(product.id)})">عرض التفاصيل</button>
+<a class="btn btn-small product-inquiry"
+href="${productWhatsAppLink(product)}"
+target="_blank" rel="noopener">💬 استفسر عن المنتج عبر واتساب</a>
 </div>
 </div>
 </article>`).join("");
@@ -1276,24 +827,19 @@ subName:currentTitle
 document.getElementById("detailPhoto").innerHTML=
 product.image
 ?`<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
-:`<span class="emoji">${product.icon||"🌱"}</span>`;
+:`<span class="emoji">${escapeHtml(product.icon||"🌱")}</span>`;
 
 document.getElementById("detailCategory").textContent=product.category;
 document.getElementById("detailName").textContent=product.name;
 document.getElementById("detailDescription").textContent=product.description;
 
 const detailPrice=document.getElementById("detailPrice");
-detailPrice.textContent=
-product.price!==undefined&&product.price!==null&&String(product.price).trim()!==""
-?product.price:"";
-detailPrice.style.display=detailPrice.textContent?"block":"none";
+detailPrice.textContent=productPriceText(product);
+detailPrice.classList.toggle("price-contact",!hasProductPrice(product));
+detailPrice.style.display="block";
 
 document.getElementById("detailCrumb").textContent=product.category+" / "+product.name;
-
-const message="السلام عليكم، أريد الاستفسار عن: "+product.name+
-" من شركة الهدى لتجارة النجيل الصناعي.";
-document.getElementById("detailWhatsApp").href=
-"https://wa.me/"+WA+"?text="+encodeURIComponent(message);
+document.getElementById("detailWhatsApp").href=productWhatsAppLink(product);
 
 show("productDetail");
 }
@@ -1306,6 +852,7 @@ const list=products.filter(product=>
 product.sub===currentSub&&
 (product.name+" "+product.description).toLowerCase().includes(query)
 );
+
 renderProductList(list);
 });
 
