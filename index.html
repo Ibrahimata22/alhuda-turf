@@ -284,6 +284,26 @@ font-weight:800
 .home-panel-title h2{font-size:clamp(25px,3vw,34px);font-weight:900;color:var(--text);margin:5px}
 .home-panel-title p{font-size:13px;color:var(--muted)}
 .offer-empty{background:linear-gradient(145deg,#10241a,#07130b);border:1px dashed rgba(215,182,107,.4);border-radius:18px;padding:35px;text-align:center;color:var(--muted)}
+/* سلايدر العروض أسفل الصورة المتحركة */
+.home-offers{padding:28px 0 12px;position:relative;z-index:3}
+.home-offers[hidden]{display:none!important}
+.offer-carousel{position:relative;max-width:900px;margin:0 auto;padding:0 52px}
+.offer-slide{background:linear-gradient(145deg,#10271a,#07130b);border:1px solid rgba(215,182,107,.38);border-radius:18px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.9fr);gap:18px;align-items:center;min-height:220px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.offer-slide-media{width:100%;height:190px;object-fit:cover;border-radius:13px;background:#0a1b10}
+.offer-slide h3{font-size:20px;margin:5px 0 9px}
+.offer-slide p{color:var(--muted);font-size:13px;white-space:pre-line}
+.offer-slide .offer-highlight{color:var(--gold);font-weight:800;margin-bottom:8px}
+.offer-carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(215,182,107,.55);background:#102419;color:var(--gold);font-size:24px;display:grid;place-items:center;z-index:2}
+.offer-carousel-arrow:hover{background:#1b5830}
+.offer-carousel-arrow.prev{right:3px}
+.offer-carousel-arrow.next{left:3px}
+.offer-dots{display:flex;justify-content:center;gap:7px;margin:12px 0}
+.offer-dot{width:8px;height:8px;border:0;border-radius:50%;background:#526456;padding:0}
+.offer-dot.active{background:var(--gold);transform:scale(1.25)}
+.offer-all-action{text-align:center;margin-top:12px}
+.offer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.offer-list .service-card img{width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+@media(max-width:650px){.offer-carousel{padding:0 36px}.offer-slide{grid-template-columns:1fr;padding:13px;gap:10px}.offer-slide-media{height:170px}.offer-slide h3{font-size:17px}.offer-list{grid-template-columns:1fr}}
 .home-work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
 .home-work-card{background:linear-gradient(145deg,#10241a,#07130b);border:1px solid var(--line);border-radius:18px;padding:22px}
 .home-work-card h3{color:var(--light);margin-bottom:8px}
@@ -435,11 +455,24 @@ main>section{padding:52px 0}
 </div>
 </div>
  
+<div class="home-offers" id="homeOffers" hidden>
+<div class="container">
+<div class="home-panel-title"><div class="eyebrow">عروض حصرية</div><h2>العروض والخصومات</h2><p>اكتشف أحدث عروض شركة الهدى.</p></div>
+<div class="offer-carousel" id="offerCarousel">
+<button type="button" class="offer-carousel-arrow prev" id="offerPrev" aria-label="العرض السابق">›</button>
+<div id="offerSlide"></div>
+<button type="button" class="offer-carousel-arrow next" id="offerNext" aria-label="العرض التالي">‹</button>
+</div>
+<div class="offer-dots" id="offerDots"></div>
+<div class="offer-all-action"><a class="btn btn-outline" href="#offers">عرض كل العروض والخصومات</a></div>
+</div>
+</div>
+ 
 <div class="container hero-cards">
 <a class="hero-card" href="#gallery"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=400&q=80" alt="معرض الأعمال"><div class="hero-card-label">معرض الأعمال</div></a>
 <a class="hero-card" href="#cat-supplies" data-cat-name="مستلزمات النجيلة"><img src="supplies-home.png" alt="مستلزمات النجيلة"><div class="hero-card-label">مستلزمات النجيلة</div></a>
 <a class="hero-card" href="#cat-turf" data-cat-name="النجيلة"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80" alt="أنواع النجيل"><div class="hero-card-label">أنواع النجيل</div></a>
-<a class="hero-card hero-card-gold" href="#categories"><div class="gift">🎁</div><strong>عروض وخصومات<br>مميزة</strong></a>
+<a class="hero-card hero-card-gold" href="#offers"><div class="gift">🎁</div><strong>عروض وخصومات<br>مميزة</strong></a>
 </div>
  
 <div class="hero-bottom-line"><div class="container">
@@ -450,14 +483,6 @@ main>section{padding:52px 0}
 </div></div>
  
 <div class="home-panels"><div class="container">
-<div class="home-panel">
-<div class="home-panel-title">
-<div class="eyebrow">أفضل عروضنا</div>
-<h2>العروض والخصومات</h2>
-<p>تابع أحدث العروض المتاحة من شركة الهدى.</p>
-</div>
-<div class="offer-empty" id="offersBox">🎁 سيتم عرض المنتجات والخدمات المتاحة عليها عروض وخصومات هنا.</div>
-</div>
 <div class="home-panel">
 <div class="home-panel-title">
 <div class="eyebrow">نفخر بأعمالنا</div>
@@ -497,6 +522,15 @@ main>section{padding:52px 0}
 <p>اختار القسم للوصول إلى الأنواع والمنتجات.</p>
 </div>
 <div class="grid" id="categoryGrid"></div>
+</div>
+</section>
+ 
+<section id="offers">
+<div class="container">
+<div class="back-row"><button type="button" class="back-btn">← رجوع</button><div class="breadcrumb">العروض والخصومات</div></div>
+<div class="heading"><div class="eyebrow">عروض شركة الهدى</div><h2>العروضات والخصومات المميزة</h2><p>تابع العروض المتاحة حاليًا.</p></div>
+<div class="offer-list" id="allOffersList"></div>
+<div class="offer-empty" id="allOffersEmpty" hidden>لا توجد عروضات وخصومات حاليًا.</div>
 </div>
 </section>
  
@@ -1280,12 +1314,7 @@ link.setAttribute("href",href.replace(/wa\.me\/\d+/,"wa.me/"+number));
 });
 }
  
-function renderOffers(){
-const box=document.getElementById("offersBox");
-if(!box||!offers.length)return;
-box.className="service-grid";
-box.removeAttribute("style");
-box.innerHTML=offers.map(offer=>{
+function offerCardHtml(offer){
 const product=offer.product_id?products.find(item=>item.id===offer.product_id):null;
 const title=product?product.name:(offer.item_name||"");
 const ends=offer.ends_on?new Date(offer.ends_on+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"";
@@ -1293,9 +1322,44 @@ const action=product
 ?`<a class="btn btn-small" href="#product-${Number(product.id)}">عرض المنتج</a>`
 :`<a class="btn btn-small" href="https://wa.me/${WA}?text=${encodeURIComponent("السلام عليكم، أريد الاستفسار عن العرض: "+offer.offer_text+(title?" ("+title+")":""))}" target="_blank" rel="noopener">استفسر عن العرض</a>`;
 const offerImage=offer.image_url||(product&&product.images&&product.images.length?product.images[0]:"");
-return `<div class="service-card">${offerImage?`<img src="${escapeHtml(offerImage)}" alt="${escapeHtml(title||"صورة العرض")}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px">`:""}<h3>🎁 ${escapeHtml(title||"عرض خاص")}</h3><p style="color:var(--gold);font-weight:800">${escapeHtml(offer.offer_text)}</p>${offer.price_after?`<p>السعر بعد الخصم: ${escapeHtml(offer.price_after)}</p>`:""}${ends?`<p>ينتهي في: ${escapeHtml(ends)}</p>`:""}<div style="margin-top:10px">${action}</div></div>`;
-}).join("");
+return `<div class="service-card">${offerImage?`<img src="${escapeHtml(offerImage)}" alt="${escapeHtml(title||"صورة العرض")}" loading="lazy">`:""}<h3>🎁 ${escapeHtml(title||"عرض خاص")}</h3><p style="color:var(--gold);font-weight:800">${escapeHtml(offer.offer_text)}</p>${offer.price_after?`<p>السعر بعد الخصم: ${escapeHtml(offer.price_after)}</p>`:""}${ends?`<p>ينتهي في: ${escapeHtml(ends)}</p>`:""}<div style="margin-top:10px">${action}</div></div>`;
 }
+ 
+let offerIndex=0;
+let offerTimer=null;
+function showOfferSlide(){
+const host=document.getElementById("offerSlide");
+const dots=document.getElementById("offerDots");
+if(!host||!offers.length)return;
+offerIndex=(offerIndex+offers.length)%offers.length;
+const offer=offers[offerIndex];
+const product=offer.product_id?products.find(item=>item.id===offer.product_id):null;
+const title=product?product.name:(offer.item_name||"عرض خاص");
+const ends=offer.ends_on?new Date(offer.ends_on+"T00:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}):"";
+const offerImage=offer.image_url||(product&&product.images&&product.images.length?product.images[0]:"");
+const action=product?`<a class="btn btn-small" href="#product-${Number(product.id)}">عرض المنتج</a>`:`<a class="btn btn-small" href="https://wa.me/${WA}?text=${encodeURIComponent("السلام عليكم، أريد الاستفسار عن العرض: "+offer.offer_text+(title?" ("+title+")":""))}" target="_blank" rel="noopener">استفسر عن العرض</a>`;
+host.innerHTML=`<article class="offer-slide">${offerImage?`<img class="offer-slide-media" src="${escapeHtml(offerImage)}" alt="${escapeHtml(title)}" loading="lazy">`:""}<div><div class="eyebrow">عرض مميز</div><h3>🎁 ${escapeHtml(title)}</h3><p class="offer-highlight">${escapeHtml(offer.offer_text)}</p>${offer.price_after?`<p>السعر بعد الخصم: ${escapeHtml(offer.price_after)}</p>`:""}${ends?`<p>ينتهي في: ${escapeHtml(ends)}</p>`:""}<div style="margin-top:12px">${action}</div></div></article>`;
+if(dots)dots.innerHTML=offers.map((_,i)=>`<button type="button" class="offer-dot ${i===offerIndex?"active":""}" data-offer-index="${i}" aria-label="عرض رقم ${i+1}"></button>`).join("");
+}
+function stopOfferTimer(){if(offerTimer){clearInterval(offerTimer);offerTimer=null;}}
+function startOfferTimer(){stopOfferTimer();if(offers.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%offers.length;showOfferSlide();},3000);}
+function renderOffers(){
+const home=document.getElementById("homeOffers");
+const all=document.getElementById("allOffersList");
+const empty=document.getElementById("allOffersEmpty");
+if(home)home.hidden=!offers.length;
+if(all)all.innerHTML=offers.map(offerCardHtml).join("");
+if(empty)empty.hidden=offers.length>0;
+offerIndex=0;
+if(offers.length){showOfferSlide();startOfferTimer();}else{stopOfferTimer();}
+}
+ 
+document.addEventListener("click",event=>{
+const dot=event.target.closest("[data-offer-index]");
+if(dot){offerIndex=Number(dot.dataset.offerIndex)||0;showOfferSlide();startOfferTimer();}
+});
+document.getElementById("offerPrev")?.addEventListener("click",()=>{offerIndex--;showOfferSlide();startOfferTimer();});
+document.getElementById("offerNext")?.addEventListener("click",()=>{offerIndex++;showOfferSlide();startOfferTimer();});
  
 function linkHomeCards(){
 document.querySelectorAll("[data-cat-name]").forEach(link=>{
