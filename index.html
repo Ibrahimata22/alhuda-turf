@@ -727,7 +727,7 @@ function productPageUrl(product){
 return baseUrl()+"#product-"+product.id;
 }
  
-/* رسالة الواتساب: الاسم + النوع + القسم + السعر + رقم المنتج + الرابط */
+/* رسالة الواتساب: الاسم + النوع + القسم + السعر + رقم المنتج، بدون رابط */
 function productWhatsAppLink(product){
 const lines=[
 "السلام عليكم، أريد الاستفسار عن المنتج التالي من شركة الهدى لتجارة النجيل الصناعي:",
@@ -738,7 +738,6 @@ if(hasText(product.type))lines.push("النوع: "+product.type);
 lines.push("القسم: "+(product.category||""));
 if(hasProductPrice(product))lines.push("السعر: "+product.price);
 lines.push("رقم المنتج: "+product.id);
-lines.push("الرابط: "+productPageUrl(product));
 return "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
 }
  
@@ -1293,7 +1292,8 @@ const ends=offer.ends_on?new Date(offer.ends_on+"T00:00:00").toLocaleDateString(
 const action=product
 ?`<a class="btn btn-small" href="#product-${Number(product.id)}">عرض المنتج</a>`
 :`<a class="btn btn-small" href="https://wa.me/${WA}?text=${encodeURIComponent("السلام عليكم، أريد الاستفسار عن العرض: "+offer.offer_text+(title?" ("+title+")":""))}" target="_blank" rel="noopener">استفسر عن العرض</a>`;
-return `<div class="service-card"><h3>🎁 ${escapeHtml(title||"عرض خاص")}</h3><p style="color:var(--gold);font-weight:800">${escapeHtml(offer.offer_text)}</p>${offer.price_after?`<p>السعر بعد الخصم: ${escapeHtml(offer.price_after)}</p>`:""}${ends?`<p>ينتهي في: ${escapeHtml(ends)}</p>`:""}<div style="margin-top:10px">${action}</div></div>`;
+const offerImage=offer.image_url||(product&&product.images&&product.images.length?product.images[0]:"");
+return `<div class="service-card">${offerImage?`<img src="${escapeHtml(offerImage)}" alt="${escapeHtml(title||"صورة العرض")}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px">`:""}<h3>🎁 ${escapeHtml(title||"عرض خاص")}</h3><p style="color:var(--gold);font-weight:800">${escapeHtml(offer.offer_text)}</p>${offer.price_after?`<p>السعر بعد الخصم: ${escapeHtml(offer.price_after)}</p>`:""}${ends?`<p>ينتهي في: ${escapeHtml(ends)}</p>`:""}<div style="margin-top:10px">${action}</div></div>`;
 }).join("");
 }
  
@@ -1312,7 +1312,7 @@ sbGet("subcategories?select=id,category_id,name,icon&order=sort_order,id&limit=1
 sbGet("products?select=id,sub_id,name,type,description,price,icon&order=sort_order,id&limit=1000"),
 sbGet("product_images?select=product_id,url,is_main&order=sort_order,id&limit=1000"),
 sbGet("gallery?select=url,thumb_url,title,cat&order=created_at.desc&limit=1000"),
-sbGet("offers?select=product_id,item_name,offer_text,price_after,ends_on&order=created_at.desc&limit=100"),
+sbGet("offers?select=product_id,item_name,offer_text,price_after,ends_on,image_url&order=created_at.desc&limit=100"),
 sbGet("settings?select=key,value")]),timeout]);
 const cats=data[0],subs=data[1],prods=data[2],imgs=data[3],gal=data[4],offs=data[5],sets=data[6];
 if(!cats.length)return; /* قاعدة البيانات لسه فاضية: نكمّل بالبيانات الاحتياطية */
