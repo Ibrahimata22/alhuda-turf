@@ -204,13 +204,14 @@ if(x.type==="checkbox")return `<label class="chk"><input type="checkbox" name="$
 let inp;
 if(x.type==="textarea")inp=`<textarea name="${x.name}" placeholder="${esc(x.placeholder||"")}" ${x.required?"required":""}>${esc(val)}</textarea>`;
 else if(x.type==="select")inp=`<select name="${x.name}" ${x.required?"required":""}>${x.options.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(val)?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`;
+else if(x.type==="file")inp=`<input name="${x.name}" type="file" accept="image/*" ${x.required?"required":""}>${x.hint?`<span class="hint">${esc(x.hint)}</span>`:""}`;
 else inp=`<input name="${x.name}" type="${x.type||"text"}" ${x.type==="number"?'step="any" inputmode="decimal"':""} value="${esc(val)}" placeholder="${esc(x.placeholder||"")}" ${x.required?"required":""}>`;
 return `<label class="f">${esc(x.label)}${inp}${x.hint?`<span class="hint">${esc(x.hint)}</span>`:""}</label>`;
 };
 box.innerHTML=`<form id="mform"><h3>${esc(o.title)}</h3>${o.fields.map(fld).join("")}<div class="mact"><button class="btn" type="submit">${esc(o.submit||"حفظ")}</button><button class="btn ghost" type="button" data-close>إلغاء</button></div></form>`;
 m.hidden=false;
 const close=r=>{m.hidden=true;box.innerHTML="";m.onclick=null;res(r);};
-$("#mform").onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target),out={};o.fields.forEach(x=>{out[x.name]=x.type==="checkbox"?fd.has(x.name):String(fd.get(x.name)==null?"":fd.get(x.name)).trim();});close(out);};
+$("#mform").onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target),out={};o.fields.forEach(x=>{out[x.name]=x.type==="checkbox"?fd.has(x.name):x.type==="file"?(fd.get(x.name)||null):String(fd.get(x.name)==null?"":fd.get(x.name)).trim();});close(out);};
 box.querySelector("[data-close]").onclick=()=>close(null);
 m.onclick=ev=>{if(ev.target===m)close(null);};
 const first=box.querySelector("input:not([type=checkbox]),select,textarea");if(first)first.focus();
@@ -504,7 +505,7 @@ const [offers,prods]=await Promise.all([run(T("offers").select("*").order("creat
 const pn=Object.fromEntries(prods.map(p=>[p.id,p.name])),today=todayStr();
 const st=o=>!o.is_active?"مخفي":(o.ends_on&&o.ends_on<today?"منتهي":"ظاهر");
 EXPORT.current=()=>exportCSV("offers",["المنتج أو الخدمة","العرض","السعر بعد الخصم","ينتهي في","الحالة"],offers.map(o=>[pn[o.product_id]||o.item_name||"",o.offer_text,o.price_after||"",o.ends_on||"",st(o)]));
-const rows=offers.map(o=>`<tr><td><b>${esc(pn[o.product_id]||o.item_name||"")}</b></td><td>${esc(o.offer_text)}</td><td>${esc(o.price_after||"")}</td><td>${o.ends_on?esc(fmtDate(o.ends_on)):'<span class="muted">مفتوح</span>'}</td><td><span class="bdg ${st(o)==="ظاهر"?"ok":"off"}">${st(o)}</span></td><td>${lnk("editOffer","تعديل",o.id)}${lnk("delOffer","حذف",o.id,1)}</td></tr>`);
+const rows=offers.map(o=>`<tr><td>${o.image_url?`<img src="${esc(o.image_url)}" alt="" style="width:54px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-left:7px">`:""}<b>${esc(pn[o.product_id]||o.item_name||"")}</b></td><td>${esc(o.offer_text)}</td><td>${esc(o.price_after||"")}</td><td>${o.ends_on?esc(fmtDate(o.ends_on)):'<span class="muted">مفتوح</span>'}</td><td><span class="bdg ${st(o)==="ظاهر"?"ok":"off"}">${st(o)}</span></td><td>${lnk("editOffer","تعديل",o.id)}${lnk("delOffer","حذف",o.id,1)}</td></tr>`);
 return hdr("العروض والخصومات",xlBtn()+btn("addOffer","+ إضافة عرض"))+tbl("otbl",["المنتج أو الخدمة","العرض","السعر بعد الخصم","ينتهي في","الحالة",""],rows);
 }
 async function offerForm(title,values){
@@ -514,12 +515,14 @@ return openForm({title,values,fields:[
 {name:"item_name",label:"اسم الخدمة أو الحاجة (لو مفيش منتج)"},
 {name:"offer_text",label:"نص العرض",required:true,placeholder:"مثال: خصم 10%"},
 {name:"price_after",label:"السعر بعد الخصم (اختياري)"},
+{name:"offer_image",label:"صورة العرض (للخدمات أو لو عايز صورة مختلفة)",type:"file",hint:values&&values.image_url?"فيه صورة مرفوعة بالفعل؛ ارفع صورة جديدة فقط لو عايز تستبدلها.":"لو اخترت منتجًا، صورته الأساسية هتظهر تلقائيًا لو ما رفعتش صورة هنا."},
 {name:"ends_on",label:"تاريخ الانتهاء (اختياري)",type:"date"},
 {name:"is_active",label:"إظهار في الموقع",type:"checkbox"}]});
 }
-const offerRow=r=>({product_id:r.product_id?Number(r.product_id):null,item_name:r.item_name||null,offer_text:r.offer_text,price_after:r.price_after||null,ends_on:r.ends_on||null,is_active:r.is_active});
-ACT.addOffer=async()=>{const r=await offerForm("عرض جديد",{is_active:true});if(!r)return;await run(T("offers").insert(offerRow(r)));render();};
-ACT.editOffer=async el=>{const o=await run(T("offers").select("*").eq("id",el.dataset.id).single());const r=await offerForm("تعديل العرض",o);if(!r)return;await run(T("offers").update(offerRow(r)).eq("id",o.id));render();};
+const offerRow=r=>({product_id:r.product_id?Number(r.product_id):null,item_name:r.item_name||null,offer_text:r.offer_text,price_after:r.price_after||null,ends_on:r.ends_on||null,is_active:r.is_active,image_url:r.image_url||null});
+async function saveOfferImage(r,oldUrl){if(r.offer_image&&r.offer_image.size){if(!isImg(r.offer_image))throw new Error("اختار ملف صورة صالح.");r.image_url=await uploadImage("offers",r.offer_image,1600);}else r.image_url=oldUrl||null;delete r.offer_image;}
+ACT.addOffer=async()=>{const r=await offerForm("عرض جديد",{is_active:true});if(!r)return;await saveOfferImage(r,null);await run(T("offers").insert(offerRow(r)));render();};
+ACT.editOffer=async el=>{const o=await run(T("offers").select("*").eq("id",el.dataset.id).single());const r=await offerForm("تعديل العرض",o);if(!r)return;await saveOfferImage(r,o.image_url);await run(T("offers").update(offerRow(r)).eq("id",o.id));render();};
 ACT.delOffer=async el=>{if(!await confirmBox("متأكد إنك عايز تحذف العرض ده؟"))return;await run(T("offers").delete().eq("id",el.dataset.id));toast("اتحذف.");render();};
  
 /* ===================== العملاء ===================== */
