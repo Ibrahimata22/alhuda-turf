@@ -1348,9 +1348,73 @@ calculateField();
 renderAll();
 const needsData=/^#(cat|sub|product)-/.test(location.hash);
 if(!needsData)route();
+ 
+function captureVisitorView(){
+const active=document.querySelector("main>section.active-page");
+return {
+page:active?active.id:"home",
+mode:state.mode,
+catId:state.cat?String(state.cat.id):null,
+subId:state.sub?String(state.sub.id):null,
+productId:state.product?Number(state.product.id):null,
+search:$("searchInput")?$("searchInput").value:"",
+scrollY:window.scrollY
+};
+}
+ 
+function restoreVisitorView(view){
+if(!view)return;
+if(view.page==="browse"){
+if(view.mode==="subs"&&view.catId){
+const cat=catalog.find(item=>String(item.id)===view.catId);
+if(cat){
+state.mode="subs";state.cat=cat;state.sub=null;state.product=null;
+setBrowseHeader(cat.name,"اختار النوع لعرض المنتجات المتاحة.","الأقسام / "+cat.name,"ابحث عن نوع...");
+const q=normalize(view.search);
+renderSubTiles(cat.subs.filter(sub=>!q||normalize(sub.name).includes(q)));
+$("searchInput").value=view.search;
+}else{show("categories");}
+}else if(view.mode==="products"&&view.subId){
+const found=findSub(view.subId);
+if(found){
+state.mode="products";state.cat=found.category;state.sub=found.sub;state.product=null;
+setBrowseHeader(found.sub.name,"اختار المنتج لعرض الصور والتفاصيل والسعر والتواصل.",found.category.name+" / "+found.sub.name,"ابحث عن منتج...");
+const q=normalize(view.search);
+renderProductList(products.filter(product=>
+product.sub===found.sub.id&&
+(!q||normalize(product.name+" "+(product.type||"")+" "+(product.description||"")).includes(q))
+));
+$("searchInput").value=view.search;
+}else{show("categories");}
+}
+}else if(view.page==="productDetail"&&view.productId!==null){
+if(!showProduct(view.productId))show("categories");
+}else if(view.page!=="home"){
+show(view.page);
+}
+window.scrollTo({top:view.scrollY,behavior:"auto"});
+}
+ 
+let refreshInProgress=false;
+async function refreshVisitorData(){
+if(refreshInProgress)return;
+refreshInProgress=true;
+const view=captureVisitorView();
+try{
+await loadData();
+renderAll();
+restoreVisitorView(view);
+}catch(error){
+console.warn("التحديث التلقائي لم يكتمل:",error);
+}finally{
+refreshInProgress=false;
+}
+}
+ 
 loadData().catch(error=>console.warn("تحميل البيانات فشل، بنستخدم البيانات الاحتياطية:",error)).then(()=>{
 renderAll();
 route(!needsData);
+window.setInterval(refreshVisitorData,10000);
 });
 </script>
 </body>
