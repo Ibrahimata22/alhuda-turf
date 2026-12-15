@@ -520,10 +520,68 @@ return openForm({title,values,fields:[
 {name:"is_active",label:"إظهار في الموقع",type:"checkbox"}]});
 }
 const offerRow=r=>({product_id:r.product_id?Number(r.product_id):null,item_name:r.item_name||null,offer_text:r.offer_text,price_after:r.price_after||null,ends_on:r.ends_on||null,is_active:r.is_active,image_url:r.image_url||null});
-async function saveOfferImage(r,oldUrl){if(r.offer_image&&r.offer_image.size){if(!isImg(r.offer_image))throw new Error("اختار ملف صورة صالح.");r.image_url=await uploadImage("offers",r.offer_image,1600);}else r.image_url=oldUrl||null;delete r.offer_image;}
-ACT.addOffer=async()=>{const r=await offerForm("عرض جديد",{is_active:true});if(!r)return;await saveOfferImage(r,null);await run(T("offers").insert(offerRow(r)));render();};
-ACT.editOffer=async el=>{const o=await run(T("offers").select("*").eq("id",el.dataset.id).single());const r=await offerForm("تعديل العرض",o);if(!r)return;await saveOfferImage(r,o.image_url);await run(T("offers").update(offerRow(r)).eq("id",o.id));render();};
-ACT.delOffer=async el=>{if(!await confirmBox("متأكد إنك عايز تحذف العرض ده؟"))return;await run(T("offers").delete().eq("id",el.dataset.id));toast("اتحذف.");render();};
+/* صور العروض فقط: تنظيف آمن مع فحص أخطاء Storage */
+async function removeOfferImage(url){
+  const path=pathOf(url);
+  if(!path)return;
+  // حماية صريحة: لا يُسمح لهذه الدالة بحذف أي ملف خارج مجلد offers/.
+  // صور المنتجات مثل products/... أو أي مجلد آخر تُرفض ولا تُحذف.
+  if(!path.startsWith("offers/")){
+    throw new Error("تم منع الحذف: مسار الصورة ليس داخل مجلد offers/.");
+  }
+  const {error}=await sb.storage.from(BUCKET).remove([path]);
+  if(error)throw error;
+}
+async function prepareOfferImage(r,oldUrl){
+  let uploadedUrl=null;
+  if(r.offer_image&&r.offer_image.size){
+    if(!isImg(r.offer_image))throw new Error("اختار ملف صورة صالح.");
+    uploadedUrl=await uploadImage("offers",r.offer_image,1600);
+    r.image_url=uploadedUrl;
+  }else r.image_url=oldUrl||null;
+  delete r.offer_image;
+  return uploadedUrl;
+}
+ACT.addOffer=async()=>{
+  const r=await offerForm("عرض جديد",{is_active:true});if(!r)return;
+  let newImage=null;
+  try{
+    newImage=await prepareOfferImage(r,null);
+    await run(T("offers").insert(offerRow(r)));
+  }catch(error){
+    if(newImage){try{await removeOfferImage(newImage);}catch(cleanupError){console.error("تعذر تنظيف صورة العرض الجديدة:",cleanupError);}}
+    throw error;
+  }
+  toast("تم إضافة العرض.");render();
+};
+ACT.editOffer=async el=>{
+  const o=await run(T("offers").select("*").eq("id",el.dataset.id).single());
+  const r=await offerForm("تعديل العرض",o);if(!r)return;
+  const oldImage=o.image_url||null;
+  let newImage=null;
+  try{
+    newImage=await prepareOfferImage(r,oldImage);
+    await run(T("offers").update(offerRow(r)).eq("id",o.id));
+  }catch(error){
+    if(newImage){try{await removeOfferImage(newImage);}catch(cleanupError){console.error("تعذر تنظيف صورة العرض الجديدة:",cleanupError);}}
+    throw error;
+  }
+  if(newImage&&oldImage){
+    try{await removeOfferImage(oldImage);}
+    catch(error){console.error("تم تحديث العرض لكن تعذر حذف الصورة القديمة:",error);toast("تم تحديث العرض، لكن تعذر حذف الصورة القديمة من التخزين.");}
+  }
+  render();
+};
+ACT.delOffer=async el=>{
+  if(!await confirmBox("متأكد إنك عايز تحذف العرض ده؟"))return;
+  const o=await run(T("offers").select("id,image_url").eq("id",el.dataset.id).single());
+  await run(T("offers").delete().eq("id",o.id));
+  if(o.image_url){
+    try{await removeOfferImage(o.image_url);}
+    catch(error){console.error("تم حذف العرض لكن تعذر حذف صورته من التخزين:",error);toast("اتحذف العرض، لكن تعذر حذف الصورة من التخزين.");render();return;}
+  }
+  toast("اتحذف.");render();
+};
  
 /* ===================== العملاء ===================== */
 async function v_clients(){
