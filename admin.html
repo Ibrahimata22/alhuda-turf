@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.supabase.co; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'self'">
 <title>لوحة إدارة شركة الهدى</title>
 <link rel="icon" href="logo.jpg" type="image/jpeg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
 <style>
 :root{--bg:#020805;--surface:#0a160e;--surface2:#102419;--green:#19b94d;--light:#6dff91;--gold:#d7b66b;--text:#f5f8f4;--muted:#a8b8ac;--line:rgba(218,239,221,.12);--danger:#ffb4b4}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -111,22 +112,63 @@ td .fld{width:100%;min-width:110px}
 .stats{grid-template-columns:1fr 1fr}
 }
 </style>
+<style>
+ 
+/* تصميم تسجيل الدخول بالنجيل - معزول عن بقية لوحة الإدارة */
+#login{position:relative;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100svh;padding:20px;overflow:hidden;background:#0d0d18;isolation:isolate}
+#login .auth-wrapper{position:relative;width:100%;max-width:800px;height:500px;flex:0 1 800px;background:#131322;border:2px solid #00d4ff;box-shadow:0 0 25px #00d4ff;overflow:hidden;isolation:isolate}
+#login .grass-panel{position:absolute;inset:0;z-index:1;pointer-events:none}
+#login .grass-canvas{width:100%;height:100%;display:block}
+#login .credentials-panel{position:absolute;top:0;left:50%;transform:translateX(-50%);width:54%;height:100%;display:flex;justify-content:center;flex-direction:column;padding:0 35px;z-index:3}
+#login .company-title{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:min(92%,700px);text-align:center;color:#fff;font-family:Cairo,sans-serif;font-size:clamp(14px,2vw,16px);font-weight:800;line-height:1.7;z-index:4;text-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
+#login .credentials-panel h2{color:#fff;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;text-align:center;line-height:1.6;margin-bottom:26px}
+#login .credentials-panel form{width:100%}
+#login .input-group{position:relative;width:100%;margin:0 0 30px}
+#login .input-group input{display:block;width:100%;min-width:0;background:rgba(13,13,24,.18);border:0;border-bottom:1.8px solid #fff;border-radius:0;padding:10px 48px 10px 8px;color:#fff;font-family:Poppins,sans-serif;font-size:14px;outline:none;direction:ltr;text-align:left}
+#login .input-group input::placeholder{color:#e8e8e8;font-size:13px}
+#login .input-group input:focus{border-bottom-color:#00d4ff;box-shadow:0 8px 12px -10px #00d4ff}
+#login .input-group i{position:absolute;bottom:10px;color:#fff;font-size:16px}
+#login .input-group .field-icon{right:5px}
+#login .input-group .toggle-password{right:29px;cursor:pointer;transition:color .2s}
+#login .input-group .toggle-password:hover{color:#00d4ff}
+#login .auth-submit{position:relative;width:100%;height:46px;padding:0;margin-top:4px;border:0;border-radius:30px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible;box-shadow:0 0 18px rgba(0,212,255,.85),0 0 6px rgba(0,212,255,.7);-webkit-tap-highlight-color:transparent}
+#login .auth-submit:disabled{opacity:.6;cursor:wait}
+#login .btn-turf-bg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none;z-index:1;display:block}
+#login .btn-label{position:relative;z-index:2;font-family:Cairo,sans-serif;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
+#login #loginErr{position:relative;z-index:5;text-align:center;color:#ffd0d0;min-height:20px;margin:0 0 8px}
+@media(max-width:600px){#login{padding:14px}#login .auth-wrapper{width:100%;max-width:430px;height:min(570px,calc(100svh - 28px));min-height:500px}#login .company-title{top:48px;width:92%;font-size:clamp(13px,4vw,16px);line-height:1.8}#login .credentials-panel{width:min(86%,340px);padding:0 8px;top:32px;height:calc(100% - 32px)}#login .credentials-panel h2{font-size:13px;margin-bottom:28px}#login .input-group{margin-bottom:28px}#login .input-group input{font-size:14px;padding-top:11px;padding-bottom:11px}}
+@media(max-width:360px){#login{padding:10px}#login .auth-wrapper{height:min(550px,calc(100svh - 20px));min-height:480px}#login .company-title{top:40px;font-size:12px}#login .credentials-panel{width:90%;padding:0 4px;top:25px;height:calc(100% - 25px)}#login .credentials-panel h2{font-size:12px;margin-bottom:24px}#login .input-group{margin-bottom:25px}}
+@media(max-height:560px) and (max-width:600px){#login{align-items:flex-start}#login .auth-wrapper{height:520px;min-height:520px}}
+ 
+</style>
 </head>
 <body>
 <div id="boot" class="center">جاري التحميل...</div>
  
 <div id="login" hidden>
-<form id="loginForm" class="card lbox" autocomplete="on">
-<div class="brand" style="text-align:center;font-size:22px;margin-bottom:2px">شركة الهدى</div>
-<h1 class="login-company-title">إدارة شركة الهدى لتجارة النجيل الصناعي</h1>
-<div class="muted" style="text-align:center;margin-bottom:18px">تسجيل دخول لوحة الإدارة</div>
-<label class="f">الإيميل<input id="email" type="email" autocomplete="username" required></label>
-<label class="f">كلمة السر<input id="password" type="password" autocomplete="current-password" required></label>
-<div class="err" id="loginErr"></div>
-<button class="btn" id="loginBtn" type="submit" style="width:100%">دخول</button>
-</form>
+  <div class="auth-wrapper">
+    <div class="grass-panel"><canvas id="turfCanvas" class="grass-canvas"></canvas></div>
+    <div class="company-title">إدارة شركة الهدى لتجارة النجيل الصناعي</div>
+    <div class="credentials-panel">
+      <h2>تسجيل دخول لوحة الإدارة</h2>
+      <form id="loginForm" autocomplete="on">
+        <div class="input-group">
+          <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required />
+          <i class="ri-mail-fill field-icon" aria-hidden="true"></i>
+        </div>
+        <div class="input-group">
+          <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required />
+          <i class="ri-lock-fill field-icon" aria-hidden="true"></i>
+          <i class="ri-eye-fill toggle-password" id="togglePassword" role="button" tabindex="0" aria-label="إظهار كلمة المرور"></i>
+        </div>
+        <div class="err" id="loginErr" aria-live="polite"></div>
+        <button class="auth-submit" id="loginBtn" type="submit" aria-label="دخول">
+          <canvas id="btnTurfBg" class="btn-turf-bg"></canvas><span class="btn-label">دخول</span>
+        </button>
+      </form>
+    </div>
+  </div>
 </div>
- 
 <div id="app" hidden>
 <aside class="side">
 <div class="brand">شركة الهدى | الإدارة</div>
@@ -262,7 +304,7 @@ async function removeFiles(urls){const p=urls.map(pathOf).filter(Boolean);if(p.l
 const isImg=f=>f&&/^image\//.test(f.type);
  
 /* ---------- الدخول والخروج ---------- */
-function showLogin(msg){$("#app").hidden=true;$("#login").hidden=false;$("#loginErr").textContent=msg||"";}
+function showLogin(msg){$("#app").hidden=true;$("#login").hidden=false;$("#loginErr").textContent=msg||"";requestAnimationFrame(()=>setTimeout(()=>{if(typeof drawButtonTurf==="function")drawButtonTurf();},30));}
 async function enter(session){
 $("#boot").hidden=true;
 if(!session){showLogin();return;}
@@ -820,6 +862,32 @@ try{const r=await sb.auth.getSession();await enter(r.data.session);}
 catch(e){console.error(e);$("#boot").hidden=true;showLogin(friendly(e));}
 sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")showLogin();});
 })();
+ 
+/* إظهار وإخفاء كلمة المرور */
+(()=>{const p=document.getElementById('password'),t=document.getElementById('togglePassword');if(!p||!t)return;const toggle=()=>{const show=p.type==='password';p.type=show?'text':'password';t.classList.toggle('ri-eye-fill',!show);t.classList.toggle('ri-eye-off-fill',show);t.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');};t.addEventListener('click',toggle);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});})();
+/* رسم النجيل على مساحة اللوحة الأصلية بكثافته وتفاصيله كما وردت في التصميم */
+(function drawTurf(){
+ const canvas=document.getElementById('turfCanvas');if(!canvas)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=800,H=500;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);let seed=20240613;
+ function rand(min,max){seed=(seed*1664525+1013904223)>>>0;return(seed/4294967296)*(max-min)+min;}
+ const palette=['#0a4219','#0e5a25','#14732f','#1c8a3a','#26a047','#31b454','#45c765','#63d97c','#7fe28f','#186b2e','#0f6a2c','#2c9a44'];
+ function blade(x,y,len,angle,bend,color,width,opacity){const tx=x+Math.cos(angle)*len,ty=y+Math.sin(angle)*len,perp=angle+Math.PI/2,cx=x+Math.cos(angle)*len*.5+Math.cos(perp)*bend,cy=y+Math.sin(angle)*len*.5+Math.sin(perp)*bend;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(cx,cy,tx,ty);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1;}
+ function edgeBlade(bx,by,tx,ty,cx,cy,color,width,opacity){ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(cx,cy,tx,ty);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1;}
+ function clipGrass(){ctx.beginPath();ctx.moveTo(304,0);ctx.lineTo(800,0);ctx.lineTo(800,500);ctx.lineTo(624,500);ctx.closePath();ctx.clip();}
+ ctx.save();clipGrass();const base=ctx.createLinearGradient(0,0,W,H);base.addColorStop(0,'#082f14');base.addColorStop(.45,'#0f4d23');base.addColorStop(1,'#0a3a18');ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+ const light=ctx.createRadialGradient(544,160,0,544,160,520);light.addColorStop(0,'rgba(78,201,111,.35)');light.addColorStop(.55,'rgba(31,138,61,.10)');light.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ for(let i=0;i<4300;i++){const x=rand(-15,W+15),y=rand(-10,H+15),depth=.78+y/H*.55,len=rand(10,24)*depth,angle=rand(-Math.PI*1.05,-Math.PI*.05),bend=rand(-len*.35,len*.35),color=palette[Math.floor(rand(0,palette.length))];blade(x,y,len,angle,bend,color,rand(1.2,2.4)*(.85+y/H*.35),rand(.30,.65));}
+ for(let i=0;i<4300;i++){const x=rand(-15,W+15),y=rand(-10,H+15),depth=.78+y/H*.55,len=rand(6,16)*depth,angle=rand(-Math.PI*1.20,Math.PI*.20),bend=rand(-len*.4,len*.4),color=palette[Math.floor(rand(0,palette.length))];blade(x,y,len,angle,bend,color,rand(.9,1.9)*(.85+y/H*.35),rand(.45,.95));}
+ for(let i=0;i<450;i++){const x=rand(0,W),y=rand(0,H),len=rand(4,12);blade(x,y,len,rand(-Math.PI*1.15,Math.PI*.10),rand(-len*.3,len*.3),'#d2ffc4',rand(.6,1.1),rand(.35,.8));}
+ for(let i=0;i<1600;i++){const x=rand(0,W),y=rand(0,H),r=rand(.4,1.5);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=rand(0,1)<.72?'#0a0f0a':'#241d10';ctx.globalAlpha=rand(.14,.45);ctx.fill();ctx.globalAlpha=1;}
+ ctx.save();ctx.filter='blur(7px)';ctx.strokeStyle='rgba(0,0,0,.38)';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(304,0);ctx.lineTo(624,500);ctx.stroke();ctx.restore();const sheen=ctx.createLinearGradient(0,0,680,500);sheen.addColorStop(0,'rgba(255,255,255,.12)');sheen.addColorStop(.35,'rgba(255,255,255,.03)');sheen.addColorStop(.70,'rgba(0,0,0,.05)');sheen.addColorStop(1,'rgba(0,0,0,.26)');ctx.fillStyle=sheen;ctx.fillRect(0,0,W,H);
+ const nc=document.createElement('canvas');nc.width=64;nc.height=64;const nctx=nc.getContext('2d'),img=nctx.createImageData(64,64);for(let i=0;i<img.data.length;i+=4){const v=Math.floor(Math.random()*255);img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}nctx.putImageData(img,0,0);ctx.globalAlpha=.14;ctx.fillStyle=ctx.createPattern(nc,'repeat');ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.restore();
+ const ET=304,EB=624;for(let i=0;i<2400;i++){const y=rand(-8,H+12),ex=ET+(EB-ET)*(y/H),bx=ex+rand(-2,5),len=rand(6,17)*(.78+y/H*.55);edgeBlade(bx,y,bx-len*rand(.55,1.35),y+len*rand(-.30,.55),bx-len*rand(.22,.60),y+len*rand(-.12,.32),palette[Math.floor(rand(0,palette.length))],rand(1,2.2),rand(.60,.98));}
+ for(let i=0;i<2400;i++){const y=rand(-8,H+12),ex=ET+(EB-ET)*(y/H),bx=ex+rand(-3,4),len=rand(3,11)*(.75+y/H*.6);edgeBlade(bx,y,bx-len*rand(.30,1.05),y+len*rand(.25,.95),bx-len*rand(.15,.55),y+len*rand(.05,.55),palette[Math.floor(rand(0,palette.length))],rand(.8,1.7),rand(.45,.88));}
+})();
+function drawButtonTurf(){const canvas=document.getElementById('btnTurfBg');if(!canvas)return;const PAD=20,cw=canvas.clientWidth,ch=canvas.clientHeight;if(cw<2||ch<2)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);const bw=cw-PAD*2,bh=ch-PAD*2;if(bw<=0||bh<=0)return;const r=bh/2;let seed=55443322;function rand(min,max){seed=(seed*1664525+1013904223)>>>0;return(seed/4294967296)*(max-min)+min;}const palette=['#0a4219','#0e5a25','#14732f','#1c8a3a','#26a047','#31b454','#45c765','#63d97c','#7fe28f','#186b2e','#0f6a2c','#2c9a44'];ctx.save();ctx.translate(PAD,PAD);ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(bw-r,0);ctx.arc(bw-r,r,r,-Math.PI/2,Math.PI/2);ctx.lineTo(r,bh);ctx.arc(r,r,r,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.clip();const bg=ctx.createLinearGradient(0,0,bw,bh);bg.addColorStop(0,'#0b3d1b');bg.addColorStop(.5,'#14652f');bg.addColorStop(1,'#0a3a18');ctx.fillStyle=bg;ctx.fillRect(0,0,bw,bh);const count=Math.max(500,Math.round(bw*bh*.11));for(let i=0;i<count;i++){const x=rand(-5,bw+5),y=rand(-5,bh+8),len=rand(4,11),a=rand(-Math.PI*1.15,Math.PI*.10),bend=rand(-len*.5,len*.5),tx=x+Math.cos(a)*len,ty=y+Math.sin(a)*len,perp=a+Math.PI/2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a)*len*.5+Math.cos(perp)*bend,y+Math.sin(a)*len*.5+Math.sin(perp)*bend,tx,ty);ctx.strokeStyle=palette[Math.floor(rand(0,palette.length))];ctx.lineWidth=rand(.7,1.7);ctx.lineCap='round';ctx.globalAlpha=rand(.5,.98);ctx.stroke();}ctx.globalAlpha=1;const sh=ctx.createLinearGradient(0,0,0,bh);sh.addColorStop(0,'rgba(255,255,255,.16)');sh.addColorStop(.45,'rgba(255,255,255,.02)');sh.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=sh;ctx.fillRect(0,0,bw,bh);ctx.restore();const OX=PAD,OY=PAD;function point(t){const sw=Math.max(0,bw-2*r),hh=Math.max(0,bh-2*r),arc=Math.PI*r/2,segs=[{len:sw,type:'line',x1:r,y1:0,x2:bw ... [١٥٠٨ characters more on this line: see the Edit tab]
+function refreshTurfButton(){drawButtonTurf();}
+window.addEventListener('load',()=>{drawButtonTurf();setTimeout(drawButtonTurf,150);});window.addEventListener('resize',refreshTurfButton);if(window.ResizeObserver){const b=document.querySelector('#login .auth-submit');if(b){const ro=new ResizeObserver(refreshTurfButton);ro.observe(b);}}
+ 
 </script>
 </body>
 </html>
