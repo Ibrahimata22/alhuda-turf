@@ -1474,14 +1474,25 @@ window.scrollTo({top:view.scrollY,behavior:"auto"});
 }
  
 let refreshInProgress=false;
+
 async function refreshVisitorData(){
 if(refreshInProgress)return;
+
 refreshInProgress=true;
+
 const view=captureVisitorView();
+const hashAtStart=location.hash;
+
 try{
 await loadData();
 renderAll();
+
+if(location.hash!==hashAtStart){
+route(true);
+}else{
 restoreVisitorView(view);
+}
+
 }catch(error){
 console.warn("التحديث التلقائي لم يكتمل:",error);
 }finally{
