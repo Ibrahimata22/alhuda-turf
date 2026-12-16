@@ -120,10 +120,12 @@ td .fld{width:100%;min-width:110px}
 /* تصميم تسجيل الدخول بالنجيل - معزول عن بقية لوحة الإدارة */
 #login{position:relative;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100svh;padding:20px;overflow:hidden;background:#0d0d18;isolation:isolate}
 #login .auth-wrapper{position:relative;width:100%;max-width:800px;height:500px;flex:0 1 800px;background:#131322;border:2px solid #00d4ff;box-shadow:0 0 25px #00d4ff;overflow:hidden;isolation:isolate}
-#login .grass-panel{position:absolute;inset:0;z-index:1;display:block;visibility:visible;pointer-events:none}
-#login .grass-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;visibility:visible;z-index:1}
-#login .credentials-panel{position:absolute;top:0;left:50%;transform:translateX(-50%);width:54%;height:100%;display:flex;justify-content:center;flex-direction:column;padding:0 35px;z-index:3}
-#login .company-title{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:min(92%,700px);text-align:center;color:#fff;font-family:Cairo,sans-serif;font-size:clamp(14px,2vw,16px);font-weight:800;line-height:1.7;z-index:4;text-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
+#login .grass-panel{position:absolute;inset:0;z-index:1;display:block;visibility:visible;pointer-events:none;overflow:hidden;background:#092b13}
+/* خلفية CSS احتياطية مضمونة الظهور حتى لو تعطل Canvas */
+#login .grass-panel:before{content:"";position:absolute;inset:0;z-index:1;background-color:#0b3b19;background-image:repeating-linear-gradient(78deg,transparent 0 3px,rgba(79,190,82,.68) 3.5px 4.2px,transparent 4.8px 8px),repeating-linear-gradient(102deg,transparent 0 5px,rgba(20,115,43,.9) 5.5px 6.4px,transparent 7px 11px),repeating-linear-gradient(88deg,rgba(5,45,17,.25) 0 2px,transparent 2px 7px),radial-gradient(ellipse at 78% 38%,rgba(75,190,78,.65),transparent 52%),linear-gradient(135deg,#06240e,#17652b 55%,#061e0b);background-size:17px 29px,23px 31px,11px 19px,100% 100%,100% 100%;clip-path:polygon(38% 0,100% 0,100% 100%,78% 100%)}
+#login .grass-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;visibility:visible;z-index:2;background:transparent}
+#login .credentials-panel{position:absolute;top:0;left:50%;transform:translateX(-50%);width:54%;height:100%;display:flex;justify-content:center;flex-direction:column;padding:0 35px;z-index:4}
+#login .company-title{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:min(92%,700px);text-align:center;color:#fff;font-family:Cairo,sans-serif;font-size:clamp(14px,2vw,16px);font-weight:800;line-height:1.7;z-index:5;text-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
 #login .credentials-panel h2{color:#fff;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;text-align:center;line-height:1.6;margin-bottom:26px}
 #login .credentials-panel form{width:100%}
 #login .input-group{position:relative;width:100%;margin:0 0 30px}
@@ -214,7 +216,7 @@ td .fld{width:100%;min-width:110px}
 (()=>{const p=document.getElementById('password'),t=document.getElementById('togglePassword');const toggle=()=>{const show=p.type==='password';p.type=show?'text':'password';t.classList.toggle('ri-eye-fill',!show);t.classList.toggle('ri-eye-off-fill',show);t.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');};t.addEventListener('click',toggle);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});})();
 /* رسم النجيل على مساحة اللوحة الأصلية بكثافته وتفاصيله كما وردت في التصميم */
 window.__drawAlhudaTurf=function(){
- const canvas=document.getElementById('turfCanvas');if(!canvas)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=800,H=500;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);let seed=20240613;
+ const canvas=document.getElementById('turfCanvas');if(!canvas)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=800,H=500;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);let seed=20240613;
  function rand(min,max){seed=(seed*1664525+1013904223)>>>0;return(seed/4294967296)*(max-min)+min;}
  const palette=['#0a4219','#0e5a25','#14732f','#1c8a3a','#26a047','#31b454','#45c765','#63d97c','#7fe28f','#186b2e','#0f6a2c','#2c9a44'];
  function blade(x,y,len,angle,bend,color,width,opacity){const tx=x+Math.cos(angle)*len,ty=y+Math.sin(angle)*len,perp=angle+Math.PI/2,cx=x+Math.cos(angle)*len*.5+Math.cos(perp)*bend,cy=y+Math.sin(angle)*len*.5+Math.sin(perp)*bend;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(cx,cy,tx,ty);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.globalAlpha=opacity;ctx.stroke();ctx.globalAlpha=1;}
