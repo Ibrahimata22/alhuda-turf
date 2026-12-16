@@ -181,6 +181,45 @@ td .fld{width:100%;min-width:110px}
  
  
 </style>
+<style id="alhuda-original-grass-design">
+/* Exact original dense-grass login artwork and split-color layout */
+#login[hidden]{display:none!important}
+/* تصميم تسجيل الدخول بالنجيل - معزول عن بقية لوحة الإدارة */
+#login{position:relative;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100svh;padding:20px;overflow:hidden;background:#0d0d18;isolation:isolate}
+#login .auth-wrapper{position:relative;width:100%;max-width:800px;height:500px;flex:0 1 800px;background:#131322;border:2px solid #00d4ff;box-shadow:0 0 25px #00d4ff;overflow:hidden;isolation:isolate}
+#login .grass-panel{position:absolute;inset:0;z-index:1;pointer-events:none}
+#login .grass-canvas{width:100%;height:100%;display:block}
+#login .credentials-panel{position:absolute;top:0;left:50%;transform:translateX(-50%);width:54%;height:100%;display:flex;justify-content:center;flex-direction:column;padding:0 35px;z-index:3}
+#login .company-title{position:absolute;top:72px;left:50%;transform:translateX(-50%);width:min(92%,700px);text-align:center;color:#fff;font-family:Cairo,sans-serif;font-size:clamp(14px,2vw,16px);font-weight:800;line-height:1.7;z-index:4;text-shadow:0 2px 10px rgba(0,0,0,.5);pointer-events:none}
+#login .credentials-panel h2{color:#fff;font-family:Cairo,sans-serif;font-size:13px;font-weight:700;text-align:center;line-height:1.6;margin-bottom:26px}
+#login .credentials-panel form{width:100%}
+#login .input-group{position:relative;width:100%;margin:0 0 30px}
+#login .input-group input{display:block;width:100%;min-width:0;background:rgba(13,13,24,.18);border:0;border-bottom:1.8px solid #fff;border-radius:0;padding:10px 48px 10px 8px;color:#fff;font-family:Poppins,sans-serif;font-size:14px;outline:none;direction:ltr;text-align:left}
+#login .input-group input::placeholder{color:#e8e8e8;font-size:13px}
+#login .input-group input:focus{border-bottom-color:#00d4ff;box-shadow:0 8px 12px -10px #00d4ff}
+#login .input-group i{position:absolute;bottom:10px;color:#fff;font-size:16px}
+#login .input-group .field-icon{right:5px}
+#login .input-group .toggle-password{right:29px;cursor:pointer;transition:color .2s}
+#login .input-group .toggle-password:hover{color:#00d4ff}
+#login .auth-submit{position:relative;width:100%;height:46px;padding:0;margin-top:4px;border:0;border-radius:30px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible;box-shadow:0 0 18px rgba(0,212,255,.85),0 0 6px rgba(0,212,255,.7);-webkit-tap-highlight-color:transparent}
+#login .auth-submit:disabled{opacity:.6;cursor:wait}
+#login .btn-turf-bg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none;z-index:1;display:block}
+#login .btn-label{position:relative;z-index:2;font-family:Cairo,sans-serif;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
+#login #loginErr{position:relative;z-index:5;text-align:center;color:#ffd0d0;min-height:20px;margin:0 0 8px}
+@media(max-width:600px){#login{padding:14px}#login .auth-wrapper{width:100%;max-width:430px;height:min(570px,calc(100svh - 28px));min-height:500px}#login .company-title{top:48px;width:92%;font-size:clamp(13px,4vw,16px);line-height:1.8}#login .credentials-panel{width:min(86%,340px);padding:0 8px;top:32px;height:calc(100% - 32px)}#login .credentials-panel h2{font-size:13px;margin-bottom:28px}#login .input-group{margin-bottom:28px}#login .input-group input{font-size:14px;padding-top:11px;padding-bottom:11px}}
+@media(max-width:360px){#login{padding:10px}#login .auth-wrapper{height:min(550px,calc(100svh - 20px));min-height:480px}#login .company-title{top:40px;font-size:12px}#login .credentials-panel{width:90%;padding:0 4px;top:25px;height:calc(100% - 25px)}#login .credentials-panel h2{font-size:12px;margin-bottom:24px}#login .input-group{margin-bottom:25px}}
+@media(max-height:560px) and (max-width:600px){#login{align-items:flex-start}#login .auth-wrapper{height:520px;min-height:520px}}
+ 
+ 
+ 
+/* Preserve hidden state while using the original flex layout */
+#login:not([hidden]){display:flex!important}
+#login .grass-panel{display:block!important;visibility:visible!important;opacity:1!important}
+#login .grass-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:visible;opacity:1;pointer-events:none}
+#login .auth-submit{isolation:isolate;overflow:visible}
+#login .btn-turf-bg{position:absolute;left:-20px;top:-20px;width:calc(100% + 40px);height:calc(100% + 40px);display:block;visibility:visible;opacity:1;pointer-events:none;z-index:1}
+#login .btn-label{position:relative;z-index:2}
+</style>
 </head>
 <body>
 <div id="boot" class="center">جاري التحميل...</div>
@@ -386,14 +425,15 @@ function showLogin(msg){
   const panel=$("#login");
   panel.hidden=false;
   $("#loginErr").textContent=msg||"";
-  // أعد رسم النجيل بعد إظهار الشاشة فعليًا؛ قبل ذلك تكون اللوحة مخفية وأبعادها غير محسوبة.
   const paint=()=>{
+    if(panel.hidden)return;
     if(window.__drawAlhudaTurf) window.__drawAlhudaTurf();
     if(typeof drawButtonTurf==="function") drawButtonTurf();
   };
   requestAnimationFrame(()=>{paint();requestAnimationFrame(paint);});
   setTimeout(paint,120);
   setTimeout(paint,350);
+  setTimeout(paint,700);
 }
 async function enter(session){
 $("#boot").hidden=true;
