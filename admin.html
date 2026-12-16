@@ -143,6 +143,20 @@ td .fld{width:100%;min-width:110px}
 @media(max-width:360px){#login{padding:10px}#login .auth-wrapper{height:min(550px,calc(100svh - 20px));min-height:480px}#login .company-title{top:40px;font-size:12px}#login .credentials-panel{width:90%;padding:0 4px;top:25px;height:calc(100% - 25px)}#login .credentials-panel h2{font-size:12px;margin-bottom:24px}#login .input-group{margin-bottom:25px}}
 @media(max-height:560px) and (max-width:600px){#login{align-items:flex-start}#login .auth-wrapper{height:520px;min-height:520px}}
  
+/* تحسين التوافق مع الكمبيوتر والموبايل مع الحفاظ على رسم النجيل الأصلي */
+#login{width:100%;min-width:0}
+#login .auth-wrapper{width:min(100%,800px);min-height:500px}
+#login .grass-panel{overflow:hidden}
+#login .grass-canvas{width:100%;height:100%;object-fit:fill}
+#login .credentials-panel{min-width:0}
+#login .input-group input{max-width:100%}
+#login .auth-submit{touch-action:manipulation}
+@media(min-width:601px){#login .auth-wrapper{height:min(500px,calc(100svh - 40px));min-height:440px}#login .credentials-panel{width:min(54%,430px)}}
+@media(max-width:600px){#login{min-height:100svh;padding:12px}#login .auth-wrapper{width:100%;max-width:430px;height:auto;min-height:min(560px,calc(100svh - 24px));max-height:none}#login .credentials-panel{width:min(88%,350px);left:50%;padding:0 10px}#login .company-title{max-width:94%;white-space:normal}#login .grass-canvas{min-width:100%;min-height:100%}}
+@media(max-width:380px){#login .auth-wrapper{min-height:500px}#login .credentials-panel{width:92%;padding:0 6px}#login .input-group{margin-bottom:23px}}
+@media(max-height:520px) and (max-width:900px){#login{align-items:flex-start;overflow:auto}#login .auth-wrapper{margin:auto;height:500px;min-height:500px}}
+ 
+ 
  
 </style>
 </head>
@@ -197,10 +211,9 @@ td .fld{width:100%;min-width:110px}
 <script>
 // سلوك عرض كلمة المرور ورسم النجيل فقط؛ معالج تسجيل الدخول الأصلي في لوحة الإدارة محفوظ.
  
-document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('loginErr').textContent='هذه معاينة للتصميم فقط، وليست شاشة دخول فعلية.';});
 (()=>{const p=document.getElementById('password'),t=document.getElementById('togglePassword');const toggle=()=>{const show=p.type==='password';p.type=show?'text':'password';t.classList.toggle('ri-eye-fill',!show);t.classList.toggle('ri-eye-off-fill',show);t.setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');};t.addEventListener('click',toggle);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});})();
 /* رسم النجيل على مساحة اللوحة الأصلية بكثافته وتفاصيله كما وردت في التصميم */
-(function drawTurf(){
+window.__drawAlhudaTurf=function(){
  const canvas=document.getElementById('turfCanvas');if(!canvas)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=800,H=500;canvas.width=W*dpr;canvas.height=H*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);let seed=20240613;
  function rand(min,max){seed=(seed*1664525+1013904223)>>>0;return(seed/4294967296)*(max-min)+min;}
  const palette=['#0a4219','#0e5a25','#14732f','#1c8a3a','#26a047','#31b454','#45c765','#63d97c','#7fe28f','#186b2e','#0f6a2c','#2c9a44'];
@@ -217,10 +230,15 @@ document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefa
  const nc=document.createElement('canvas');nc.width=64;nc.height=64;const nctx=nc.getContext('2d'),img=nctx.createImageData(64,64);for(let i=0;i<img.data.length;i+=4){const v=Math.floor(Math.random()*255);img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}nctx.putImageData(img,0,0);ctx.globalAlpha=.14;ctx.fillStyle=ctx.createPattern(nc,'repeat');ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.restore();
  const ET=304,EB=624;for(let i=0;i<2400;i++){const y=rand(-8,H+12),ex=ET+(EB-ET)*(y/H),bx=ex+rand(-2,5),len=rand(6,17)*(.78+y/H*.55);edgeBlade(bx,y,bx-len*rand(.55,1.35),y+len*rand(-.30,.55),bx-len*rand(.22,.60),y+len*rand(-.12,.32),palette[Math.floor(rand(0,palette.length))],rand(1,2.2),rand(.60,.98));}
  for(let i=0;i<2400;i++){const y=rand(-8,H+12),ex=ET+(EB-ET)*(y/H),bx=ex+rand(-3,4),len=rand(3,11)*(.75+y/H*.6);edgeBlade(bx,y,bx-len*rand(.30,1.05),y+len*rand(.25,.95),bx-len*rand(.15,.55),y+len*rand(.05,.55),palette[Math.floor(rand(0,palette.length))],rand(.8,1.7),rand(.45,.88));}
-})();
+};
 function drawButtonTurf(){const canvas=document.getElementById('btnTurfBg');if(!canvas)return;const PAD=20,cw=canvas.clientWidth,ch=canvas.clientHeight;if(cw<2||ch<2)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);const bw=cw-PAD*2,bh=ch-PAD*2;if(bw<=0||bh<=0)return;const r=bh/2;let seed=55443322;function rand(min,max){seed=(seed*1664525+1013904223)>>>0;return(seed/4294967296)*(max-min)+min;}const palette=['#0a4219','#0e5a25','#14732f','#1c8a3a','#26a047','#31b454','#45c765','#63d97c','#7fe28f','#186b2e','#0f6a2c','#2c9a44'];ctx.save();ctx.translate(PAD,PAD);ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(bw-r,0);ctx.arc(bw-r,r,r,-Math.PI/2,Math.PI/2);ctx.lineTo(r,bh);ctx.arc(r,r,r,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.clip();const bg=ctx.createLinearGradient(0,0,bw,bh);bg.addColorStop(0,'#0b3d1b');bg.addColorStop(.5,'#14652f');bg.addColorStop(1,'#0a3a18');ctx.fillStyle=bg;ctx.fillRect(0,0,bw,bh);const count=Math.max(500,Math.round(bw*bh*.11));for(let i=0;i<count;i++){const x=rand(-5,bw+5),y=rand(-5,bh+8),len=rand(4,11),a=rand(-Math.PI*1.15,Math.PI*.10),bend=rand(-len*.5,len*.5),tx=x+Math.cos(a)*len,ty=y+Math.sin(a)*len,perp=a+Math.PI/2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a)*len*.5+Math.cos(perp)*bend,y+Math.sin(a)*len*.5+Math.sin(perp)*bend,tx,ty);ctx.strokeStyle=palette[Math.floor(rand(0,palette.length))];ctx.lineWidth=rand(.7,1.7);ctx.lineCap='round';ctx.globalAlpha=rand(.5,.98);ctx.stroke();}ctx.globalAlpha=1;const sh=ctx.createLinearGradient(0,0,0,bh);sh.addColorStop(0,'rgba(255,255,255,.16)');sh.addColorStop(.45,'rgba(255,255,255,.02)');sh.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=sh;ctx.fillRect(0,0,bw,bh);ctx.restore();const OX=PAD,OY=PAD;function point(t){const sw=Math.max(0,bw-2*r),hh=Math.max(0,bh-2*r),arc=Math.PI*r/2,segs=[{len:sw,type:'line',x1:r,y1:0,x2:bw ... [١٥٠٨ characters more on this line: see the Edit tab]
 function refreshTurfButton(){drawButtonTurf();}
-window.addEventListener('load',()=>{drawButtonTurf();setTimeout(drawButtonTurf,150);});window.addEventListener('resize',refreshTurfButton);if(window.ResizeObserver){const b=document.querySelector('#login .auth-submit');if(b){const ro=new ResizeObserver(refreshTurfButton);ro.observe(b);}}
+function redrawLoginArtwork(){if(window.__drawAlhudaTurf)window.__drawAlhudaTurf();drawButtonTurf();}
+window.addEventListener('load',()=>{redrawLoginArtwork();setTimeout(redrawLoginArtwork,180);setTimeout(redrawLoginArtwork,650);});
+window.addEventListener('resize',()=>{redrawLoginArtwork();});
+if(window.ResizeObserver){const b=document.querySelector('#login .auth-submit');if(b){const ro=new ResizeObserver(refreshTurfButton);ro.observe(b);}const panel=document.getElementById('login');if(panel){const po=new ResizeObserver(()=>{if(!panel.hidden)redrawLoginArtwork();});po.observe(panel);}}
+const loginPanel=document.getElementById('login');if(loginPanel&&window.MutationObserver){const mo=new MutationObserver(()=>{if(!loginPanel.hidden)requestAnimationFrame(redrawLoginArtwork);});mo.observe(loginPanel,{attributes:true,attributeFilter:['hidden','style','class']});}
+ 
  
  
 </script>
